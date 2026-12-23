@@ -4,18 +4,24 @@ TP de technologie 5e : enquêter sur 8 consoles de jeux, les classer sur une fri
 
 ## Utiliser le TP en classe
 
-Copiez `5e-seq01-tpa-archivistes.html` sur les PC ou sur le réseau, puis double-cliquez dessus. Il s'ouvre dans Edge et marche sans Internet. Aucun nom ni résultat n'est enregistré : tout s'efface quand on ferme l'onglet.
+Copiez `5e-seq01-tpa-archivistes.html` sur les PC ou sur le réseau, puis double-cliquez dessus. Il s'ouvre dans Edge et marche sans Internet.
 
-## État
+- **Jouer** repart toujours de zéro. **Continuer** reprend une partie interrompue sur ce poste depuis moins de 2 heures.
+- Le TP ne demande aucun nom. Seule la partie en cours est gardée sur le poste, et elle s'efface quand le TP est terminé.
+- **Raccourci pour le professeur :** ajoutez `#mission-2`, `#mission-3`, `#mission-4` ou `#fin` à la fin de l'adresse pour ouvrir directement cet écran.
 
-- [x] Mission 1, Enquêter (style à valider)
-- [ ] Mission 2, Classer
-- [ ] Mission 3, Regrouper
-- [ ] Mission 4, Console mystère
+## Déroulé
+
+1. **Enquêter :** trouver l'année et le support de chaque console dans sa fiche.
+2. **Classer :** glisser les 8 consoles sur la frise.
+3. **Regrouper :** former les lignées à cartouche et à disque, puis répondre à 3 questions.
+4. **Mystère :** situer une console sans nom ni date grâce à 4 indices.
+
+L'écran « TP terminé » propose un bonus de 6 vrai ou faux.
 
 ## Modifier le TP
 
-Les textes, dates et réponses sont dans `sources/consoles.js`. Après un changement, `python3 construire.py` refabrique le fichier HTML. Ne modifiez pas le fichier HTML directement : il serait écrasé.
+Les textes, dates, consignes et réponses sont dans `sources/consoles.js`. Après un changement, `python3 construire.py` refabrique le fichier HTML. Ne modifiez pas le fichier HTML directement : il serait écrasé.
 
 ## Dates et supports
 
@@ -26,6 +32,7 @@ L'année retenue est celle de la **première sortie mondiale**, comme dans les d
 | Mega Drive | 29/10/1988, Japon | cartouche | [Wikipédia](https://en.wikipedia.org/wiki/Sega_Genesis) |
 | Game Boy | 21/04/1989, Japon | cartouche | [Wikipédia](https://en.wikipedia.org/wiki/Game_Boy) |
 | Super Nintendo | 21/11/1990, Japon | cartouche | [Wikipédia](https://en.wikipedia.org/wiki/16-bit_era) |
+| Saturn (console mystère) | 22/11/1994, Japon | disque (CD-ROM) | [Wikipédia](https://en.wikipedia.org/wiki/Sega_Saturn) |
 | Dreamcast | 27/11/1998, Japon | disque (GD-ROM) | [Wikipédia](https://en.wikipedia.org/wiki/Sixth_generation_era) |
 | PlayStation 2 | 04/03/2000, Japon | disque (DVD, CD) | [Wikipédia](https://en.wikipedia.org/wiki/Sixth_generation_era) |
 | GameCube | 14/09/2001, Japon | disque | [Wikipédia](https://en.wikipedia.org/wiki/Sixth_generation_era) |
@@ -34,4 +41,4 @@ L'année retenue est celle de la **première sortie mondiale**, comme dans les d
 
 ## Crédits
 
-Photos : Evan-Amos, [Wikimedia Commons](https://commons.wikimedia.org/wiki/User:Evan-Amos), domaine public, sauf la Dreamcast ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), recadrée). Polices Lexend et Press Start 2P : licence SIL OFL, dans `sources/polices/`.
+Photos : Evan-Amos, [Wikimedia Commons](https://commons.wikimedia.org/wiki/User:Evan-Amos), domaine public, sauf la Dreamcast ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), recadrée). La licence de la [photo de la Saturn](https://commons.wikimedia.org/wiki/File:Sega-Saturn-Console-Set-Mk1.png) reste à vérifier : Commons limitait nos requêtes. Polices Lexend et Press Start 2P : licence SIL OFL, dans `sources/polices/`.
