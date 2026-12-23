@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les archivistes du jeu vidéo</title>
-<meta name="claude:search" content="TP de technologie pour des élèves de 5e, en français. Les élèves ouvrent les fiches de huit consoles de jeux vidéo rangées sur des étagères, y cherchent l'année de première sortie et le support du jeu, et l'ordinateur corrige aussitôt. Décor de jeu de plateforme en pixels, avec un héros qui avance vers un drapeau.">
+<meta name="claude:search" content="TP de technologie pour des élèves de 5e, en français : un jeu en 4 missions sur les consoles de jeux vidéo. Les élèves enquêtent sur huit consoles, les glissent sur une frise, forment deux lignées (cartouche et disque) et identifient une console mystère. Menu principal, pop-ups d’explication, correction immédiate, écran de fin. Décor de jeu de plateforme en pixels.">
 <style>
 /*STYLE*/
 </style>
@@ -14,14 +14,16 @@
   <span class="picto" id="picto-mission"></span>
   <div class="titre">
     <p class="niveau">Niveau bonus A</p>
-    <h1>Les archivistes du jeu vidéo</h1>
+    <p class="nom-tp">Les archivistes du jeu vidéo</p>
   </div>
   <ol class="missions" id="missions" aria-label="Les 4 missions"></ol>
+  <div class="outils">
+    <button data-menu>Menu</button>
+    <button data-aide aria-label="Revoir la consigne" title="Revoir la consigne">?</button>
+  </div>
 </header>
 
-<main>
-  <section class="meuble" id="etageres" aria-label="Les étagères des archives"></section>
-  <section class="fiche" id="fiche" aria-label="La fiche ouverte"></section>
+<main id="scene">
 </main>
 
 <footer aria-hidden="true">
@@ -30,10 +32,13 @@
     <div class="drapeau" id="drapeau"></div>
   </div>
 </footer>
-<p class="credits">Photos : Evan-Amos / Wikimedia Commons, domaine public, sauf Dreamcast : CC BY-SA 3.0 (recadrée).</p>
+<p class="credits">Photos : Evan-Amos / Wikimedia Commons, domaine public, sauf Dreamcast : CC BY-SA 3.0 (recadrée). Saturn : licence sur la page Commons du fichier.</p>
+
+<dialog id="popup"></dialog>
 
 <script>
 /*DONNEES*/
+/*DESSINS*/
 /*SCRIPT*/
 </script>
 </body>
