@@ -26,7 +26,7 @@ document.addEventListener("click", e => {
   else if (d.carte) { choisie = choisie === d.carte ? null : d.carte; message = null; afficher(); }
   else if (d.fiche) { message = null; popupFiche(PAR_ID[d.fiche]); }
   else if (b.classList.contains("trou")) deposer(null, d.depot);
-  else if (d.depot && !(partie.mission === 2 && placees(2).length === 8)) { message = { type: "erreur", texte: "Cliquez d’abord sur une console, puis sur sa place." }; afficher(); }
+  else if (d.depot && !(partie.mission === 2 && placees(2).length === 8)) { message = { type: "erreur", texte: partie.mission === 4 ? "Cliquez d’abord sur un mot, puis sur sa carte." : "Cliquez d’abord sur une console, puis sur sa place." }; afficher(); }
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Enter" && e.target.matches("div[data-depot], div[data-ligne]")) e.target.click();
@@ -35,7 +35,7 @@ $("popup").addEventListener("cancel", e => { e.preventDefault(); fermerPopup(); 
 
 /* Raccourci du professeur : #mission-3 à la fin de l'adresse ouvre directement la mission 3 (ou #fin). */
 function raccourci() {
-  const m = /^#mission-([1-4])$/.exec(location.hash);
+  const m = /^#mission-([1-5])$/.exec(location.hash);
   if (location.hash !== "#fin" && !m) return false;
   partie = neuve();
   if (!m) { aller("fin"); return true; }

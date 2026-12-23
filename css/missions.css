@@ -147,3 +147,24 @@ fieldset h3 { font-size: 1rem; line-height: 1.35; margin-bottom: .5rem; display:
 .trou svg { width: 1.4rem; margin: auto; }
 .trou:hover { background: var(--jaune); }
 .trou.vide { flex-basis: .2rem; border: 0; background: none; }
+
+/* Mission 5 : les mots à retenir (cartes réutilisées par l'écran de fin) */
+.etiquettes { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; min-height: 3.7rem; }
+.mot { background: var(--jaune); font-weight: 700; font-size: 1.25rem; justify-content: center; min-height: 3.4rem; }
+.mot[aria-pressed=true] { background: #ffe48a; }
+.memos { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; flex: 1; }
+.memo { display: grid; grid-template-rows: auto 1fr auto; background: #fff; border: 3px solid var(--encre); text-align: center; line-height: 1.35; cursor: pointer; transition: background-color .25s, border-color .25s; }
+.memo h3 { margin: .5rem .5rem 0; padding: .35rem; font-size: 1.25rem; line-height: 1.3; border: 3px dashed #6d7086; }
+.memo:hover:not(.complete) { background: #fff0b8; }
+.complete { border-color: var(--vert); cursor: default; }
+.complete h3 { margin: 0; border: 0; padding: calc(.6rem + 3px); background: var(--vert); color: #fff; }
+.illustration { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .4rem 1.2rem; padding: .5rem; min-height: 6.4rem; background: #e4f1fa; margin: .6rem .6rem 0; }
+.complete .illustration { margin: 0; }
+.illustration > svg { height: 4.6rem; }
+.illustration .photo { position: relative; flex: 1 0 40%; height: 2.6rem; }
+.illustration img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.groupe { display: flex; align-items: center; gap: .5rem; width: 100%; }
+.groupe svg { height: 2.4rem; flex: none; }
+.groupe .photo { flex: 1; }
+.sens-mot { display: grid; gap: .35rem; padding: .7rem .6rem; min-height: 6.8rem; align-content: start; }
+.definition { font-weight: 700; font-size: 1.1rem; }

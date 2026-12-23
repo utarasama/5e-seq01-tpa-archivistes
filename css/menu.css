@@ -29,17 +29,27 @@
 .annonce > :not(canvas) { position: relative; }
 .fin { display: flex; flex-direction: column; background: #fff; }
 .annonce { position: relative; overflow: hidden; background: #1f7a3d; color: #fff; flex: 1; display: flex; align-items: center; justify-content: center; gap: 3vw; padding: 1rem; text-align: center; }
-.annonce h1 { font: clamp(26px, 5vw, 110px)/1.2 "Press Start 2P", monospace; text-shadow: .06em .06em 0 #0f4a22; }
+.annonce h1 { font: clamp(26px, min(5vw, 9vh), 110px)/1.2 "Press Start 2P", monospace; text-shadow: .06em .06em 0 #0f4a22; }
 .annonce p { font-size: 1.6rem; font-weight: 700; margin-top: .4rem; text-shadow: 0 0 .3rem #0f4a22, 0 0 .3rem #0f4a22; }
-.annonce .champion { width: 9vw; flex: none; animation: saut .7s steps(4) infinite alternate; }
-.resultat { border-top: 8px solid var(--encre); padding: .9rem 1.6rem 1rem; display: grid; gap: .8rem; }
+.annonce .champion { width: min(9vw, 16vh); flex: none; animation: saut .7s steps(4) infinite alternate; }
+.resultat { border-top: 8px solid var(--encre); padding: .7rem 1.6rem; display: grid; gap: .6rem; }
 .grille-finale { display: grid; grid-template-columns: 8.5rem repeat(var(--n), 1fr); gap: .4rem; }
-.grille-finale .carte { min-height: 7rem; }
+.grille-finale .carte { min-height: 4.6rem; padding: .15rem; }
+.grille-finale .carte .photo { min-height: 2rem; }
 .etiquette { grid-column: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; background: var(--clair); font-weight: 700; text-align: center; line-height: 1.25; padding: .3rem; }
 .etiquette svg { width: 2.2rem; }
-.reponses { display: grid; grid-template-columns: 1fr 1.8fr; gap: .8rem; }
-.reponses p { background: #d3efd9; padding: .45rem 1rem; font-size: 1.05rem; }
-.reponses b { display: block; }
+.fin .memos { flex: none; gap: .6rem; }
+.fin .memo { grid-template: auto 1fr / 7.6rem 1fr; cursor: default; }
+.fin .memo h3 { grid-column: 1 / -1; font-size: 1.1rem; padding: .15rem; }
+.fin .illustration { padding: .3rem; min-height: 0; }
+.fin .illustration > svg { height: 2.6rem; }
+.fin .illustration:has(.photo) { display: grid; grid-template-columns: 1fr 1fr; gap: .2rem; }
+.fin .groupe { grid-column: 1 / -1; }
+.fin .groupe { gap: .25rem; }
+.fin .groupe svg { height: 1.5rem; }
+.fin .illustration .photo { height: 2.1rem; }
+.fin .sens-mot { min-height: 0; gap: .1rem; text-align: left; padding: .35rem .5rem; align-content: center; font-size: .95rem; }
+.fin .definition { font-size: 1rem; line-height: 1.25; }
 .suite { display: flex; justify-content: center; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .suite .action { margin: 0; }
 .jaune { background: var(--jaune); color: var(--encre); font-size: 1.15rem; }

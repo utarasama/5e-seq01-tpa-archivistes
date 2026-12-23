@@ -22,7 +22,7 @@ function fin() {
   return `<div class="fin">
     <div class="annonce"><canvas id="pluie" class="paillettes" aria-hidden="true"></canvas>${picto("victoire", "champion")}<div><h1>TP terminé !</h1><p>${gagne ? "Et le bonus aussi !" : "Levez la main : le professeur vient voir votre écran."}</p></div>${picto("victoire", "champion")}</div>
     <section class="resultat">${lignesFinales()}
-      <div class="reponses"><p><b>Ce qui est resté pareil</b>La fonction : stocker le jeu.</p><p><b>Ce qui a changé</b>Le principe technique : une puce mémoire dans la cartouche, un laser qui lit le disque.</p></div>
+      <div class="memos">${MOTS.map(m => carteMot(m, true)).join("")}</div>
       <div class="suite">${gagne ? "" : `<button class="action jaune" data-bonus>Jouer le bonus</button>`}<button class="discret" data-menu>Retour au menu</button></div>
     </section></div>`;
 }

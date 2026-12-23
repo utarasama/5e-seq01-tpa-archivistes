@@ -69,7 +69,7 @@ let vueAffichee = null;
 function afficher() {
   document.body.dataset.ecran = ecran;
   const jeu = ecran === "jeu";
-  const vue = jeu ? [mission1, mission2, mission3, mission4][partie.mission] : { menu, fin, bonus }[ecran];
+  const vue = jeu ? [mission1, mission2, mission3, mission4, mission5][partie.mission] : { menu, fin, bonus }[ecran];
   if (vue !== vueAffichee) $("scene").innerHTML = vue(); else mettreAJour($("scene"), vue());
   vueAffichee = vue;
   if (jeu) {

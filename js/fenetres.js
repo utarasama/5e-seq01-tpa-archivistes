@@ -1,10 +1,11 @@
 /* Les fenêtres : explications, réussites et fiches des consoles. */
-// Un petit exemple animé par mission, avec une console imaginaire.
+// Un petit exemple animé par mission, puis celui du vrai ou faux.
 const EXEMPLES = [
   `<div class="ex ex1"><span class="ligne">Première sortie : mai <b>1975</b></span><span class="rep">1972</span><span class="rep bonne">1975</span><i>${dessin("main")}</i></div>`,
   `<div class="ex ex2"><span class="rep">1970</span><span class="rep creux"></span><span class="rep">1980</span><i><span class="rep">1975</span>${dessin("main")}</i></div>`,
   `<div class="ex ex3"><span class="boite">${dessin("cartouche")}</span><span class="boite">${dessin("disque")}</span><i><span class="rep">${dessin("disque")}</span>${dessin("main")}</i></div>`,
   `<div class="ex ex4"><span class="ligne">Elle sort 2 ans avant 1977.</span><span class="rep">1979</span><span class="rep bonne">1975</span><i>${dessin("main")}</i></div>`,
+  `<div class="ex ex6"><span class="ligne trou-mot"></span><span class="ligne">Un objet pour jouer</span><i><span class="rep">Jouet</span>${dessin("main")}</i></div>`,
   `<div class="ex ex5"><span class="ligne">Cette console sort en 1980.</span><span class="rep">Vrai</span><span class="rep choisie">Faux</span><span class="ligne bonne">Première sortie : <b>1975</b></span><i>${dessin("main")}</i></div>`,
 ];
 let apresPopup = null;
@@ -38,7 +39,7 @@ function tuto(surtitre, but, etapes, exemple, bouton, action = null) {
 }
 function popupMission(depart = true) {
   const i = partie.mission, m = MISSIONS[i];
-  tuto(`Mission ${i + 1} sur 4 : ${m.nom}`, m.but, m.etapes, i, depart ? "Commencer" : "Reprendre");
+  tuto(`Mission ${i + 1} sur ${MISSIONS.length} : ${m.nom}`, m.but, m.etapes, i, depart ? "Commencer" : "Reprendre");
 }
 
 const arrivee = `<canvas class="paillettes" id="eclat" aria-hidden="true"></canvas><div class="arrivee">${picto("victoire", "champion")}${picto("drapeau", "mat")}</div>`;
@@ -48,9 +49,9 @@ function feter(contenu, action) {
   lancerPaillettes($("eclat"), { eclat: 70, duree: 1000 });
 }
 function popupReussite() {
-  const i = partie.mission, m = MISSIONS[i], dernier = i === 3;
-  feter(`<h2>Mission ${i + 1} réussie !</h2>${dernier ? devoilee(MYSTERES[0]) : `<p class="intro">${m.trouve}</p>`}
-    <ol class="etoiles" aria-label="${i + 1} missions réussies sur 4">${MISSIONS.map((x, k) => `<li class="${k <= i ? "faite" : ""}">${dessin(x.picto)}</li>`).join("")}</ol>
+  const i = partie.mission, m = MISSIONS[i], dernier = i === MISSIONS.length - 1;
+  feter(`<h2>Mission ${i + 1} réussie !</h2>${i === 3 ? devoilee(MYSTERES[0]) : `<p class="intro">${m.trouve}</p>`}
+    <ol class="etoiles" aria-label="${i + 1} missions réussies sur ${MISSIONS.length}">${MISSIONS.map((x, k) => `<li class="${k <= i ? "faite" : ""}">${dessin(x.picto)}</li>`).join("")}</ol>
     ${valider(dernier ? "Terminer le TP" : "Mission suivante")}`, missionSuivante);
 }
 function popupFiche(c) {

@@ -5,7 +5,7 @@ dialog h2 { font-size: 1.75rem; }
 dialog h2:focus { outline: 0; }
 .surtitre { font: .8rem/1.6 "Press Start 2P", monospace; color: var(--rouge); margin-bottom: .4rem; }
 .intro { font-size: 1.2rem; margin: .4rem auto 0; max-width: 34em; }
-.vignettes { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin: 1rem 0; }
+.vignettes { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: .6rem; margin: 1rem 0; }
 .vignettes li { border: 4px solid var(--encre); background: var(--clair); padding: .8rem .6rem; display: flex; flex-direction: column; align-items: center; gap: .4rem; line-height: 1.4; }
 .vignettes .dessin, .etapes .dessin { height: 3.4rem; display: grid; place-items: center; }
 .vignettes svg, .etapes svg { height: 3.4rem; max-width: 4.4rem; }
@@ -35,6 +35,10 @@ figcaption { background: var(--encre); color: #fff; padding: .15rem .8rem; font-
 .ex2 > .creux { left: 36%; border-style: dashed; background: none; }
 .ex2 > .rep:nth-child(3) { left: 68%; }
 .ex2 i { left: 36%; top: 7rem; animation: ex-glisse var(--t) infinite; }
+.ex6 .ligne { top: 6.6rem; }
+.ex6 .trou-mot { top: 4rem; height: 2.6rem; border-style: dashed; }
+.ex6 i { animation: ex-mot var(--t) infinite; }
+@keyframes ex-mot { 0%, 15% { left: 8%; top: .5rem; } 55%, 100% { left: 38%; top: 4rem; } }
 .ex5 .ligne { top: .7rem; }
 .ex5 .rep { top: 3.7rem; left: 14%; height: 2.6rem; }
 .ex5 .choisie { left: 56%; background: var(--jaune); }

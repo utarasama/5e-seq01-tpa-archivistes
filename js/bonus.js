@@ -143,7 +143,7 @@ function bonus() {
 /* ---------- Fenêtres du bonus ---------- */
 function popupBonus(i, action = null) {
   const t = TUTO_BONUS[i];
-  tuto(t.surtitre, t.but, t.etapes, i ? 3 : 4, "Commencer", action);
+  tuto(t.surtitre, t.but, t.etapes, i ? 3 : 5, "Commencer", action);
 }
 function entrerBonus() {
   // L'élève a pu quitter le bonus pendant le « Bravo ! » : sa phrase est déjà gagnée.

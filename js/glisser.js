@@ -10,7 +10,7 @@ document.addEventListener("pointermove", e => {
   if (!prise.fantome) {
     if (Math.hypot(e.clientX - prise.x, e.clientY - prise.y) < 6) return;
     const r = prise.carte.getBoundingClientRect(), f = prise.carte.cloneNode(true);
-    f.className = "carte mobile fantome";
+    f.classList.add("fantome");
     f.removeAttribute("data-carte");
     f.style.width = r.width + "px"; f.style.height = r.height + "px";
     prise.dx = prise.x - r.left; prise.dy = prise.y - r.top;

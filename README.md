@@ -8,7 +8,7 @@ Copiez **le dossier entier** sur les PC ou sur le réseau, puis double-cliquez s
 
 - **Jouer** repart toujours de zéro. **Continuer** reprend une partie interrompue sur ce poste depuis moins de 2 heures.
 - Le TP ne demande aucun nom. Seule la partie en cours est gardée sur le poste, et elle s'efface quand le TP est terminé.
-- **Raccourci pour le professeur :** ajoutez `#mission-2`, `#mission-3`, `#mission-4` ou `#fin` à la fin de l'adresse pour ouvrir directement cet écran.
+- **Raccourci pour le professeur :** ajoutez `#mission-2`, `#mission-3`, `#mission-4`, `#mission-5` ou `#fin` à la fin de l'adresse pour ouvrir directement cet écran.
 
 ## Déroulé
 
@@ -16,8 +16,9 @@ Copiez **le dossier entier** sur les PC ou sur le réseau, puis double-cliquez s
 2. **Classer :** glisser les 8 consoles sur la frise.
 3. **Regrouper :** former les lignées à cartouche et à disque, puis répondre à 3 questions.
 4. **Mystère :** situer une console sans nom ni date grâce à 4 indices.
+5. **Retenir :** placer les 4 mots-clés (famille, lignée, fonction technique, principe technique) sur leur définition.
 
-L'écran « TP terminé » propose un bonus en 2 défis :
+L'écran « TP terminé » affiche la frise des deux lignées et les 4 mots-clés avec leur définition. Il propose un bonus en 2 défis :
 
 - **Vrai ou faux :** 6 phrases tirées dans un stock de 18. L'élève répond, puis prouve sa réponse en cliquant sur la bonne ligne d'une fiche (jusqu'à 4 lignes). Il a 3 cœurs, et une erreur en coûte un. Sans cœur, il rejoue avec 6 nouvelles phrases.
 - **Consoles mystères :** 3 autres consoles à situer, comme dans la mission 4.
@@ -31,9 +32,10 @@ Modifiez les fichiers, enregistrez, puis rechargez la page. Il n'y a rien à ins
 | Pour changer | Fichier |
 |---|---|
 | Les consoles, leurs dates et les indices des consoles mystères | `js/consoles.js` |
-| Les consignes des 4 missions | `js/textes.js` |
+| Les consignes des 5 missions | `js/textes.js` |
 | Les phrases du vrai ou faux et leurs preuves | `js/phrases.js` |
-| Une mission | `js/mission1.js` à `js/mission4.js` |
+| Une mission | `js/mission1.js` à `js/mission5.js` |
+| Les 4 mots-clés et leurs définitions | `js/mission5.js` |
 | Le bonus, le nombre de cœurs | `js/bonus.js` |
 | Le menu et l'écran de fin | `js/menu.js` |
 | Les pop-ups | `js/fenetres.js` |

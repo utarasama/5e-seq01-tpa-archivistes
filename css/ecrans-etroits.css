@@ -16,10 +16,13 @@
   .frise-mystere .carte { flex: 1 0 14%; min-height: 8rem; }
   .trou { flex-basis: 2.8rem; }
   .vignettes { grid-template-columns: 1fr 1fr; }
-  .explication, .reponses { grid-template-columns: 1fr; }
+  .explication { grid-template-columns: 1fr; }
   .grille-finale { grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); }
   .mini-frise { grid-template-columns: repeat(5, 1fr); }
   .quiz h3, .avec-fiche h3 { font-size: 1.4rem; }
+  .illustration { min-height: 0; }
+  .memos { grid-template-columns: 1fr 1fr; }
+  .etiquettes { grid-template-columns: 1fr 1fr; }
   .avec-fiche { grid-template-columns: 1fr; }
   .bonus .consigne { flex-wrap: wrap; }
   .grille-finale > * { grid-area: auto !important; }

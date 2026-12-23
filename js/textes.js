@@ -1,4 +1,4 @@
-// Les 4 missions : consigne (pop-up de départ), exemple animé et bilan (pop-up de fin).
+// Les 5 missions : consigne (pop-up de départ), exemple animé et bilan (pop-up de fin).
 const MISSIONS = [
   { nom: "Enquêter", picto: "loupe", but: "Trouvez l’année et le support de chaque console.",
     etapes: [["main", "Cliquez sur une console pour ouvrir sa fiche."], ["oui", "Cliquez sur la bonne année, puis sur le bon support."], ["souris", "Fiche archivée ? Passez la souris à votre voisin."]],
@@ -12,4 +12,7 @@ const MISSIONS = [
   { nom: "Mystère", picto: "mystere", but: "Une console n’a plus ni nom ni date. Retrouvez sa place !",
     etapes: [["fiche", "Lisez l’indice."], ["oui", "Répondez pour débloquer l’indice suivant."], ["loupe", "Besoin d’aide ? Cliquez sur une console de la frise pour relire sa fiche."]],
     trouve: "" },
+  { nom: "Retenir", picto: "mot", but: "Placez les 4 mots-clés sur leur définition.",
+    etapes: [["fiche", "Lisez la définition et regardez l’exemple."], ["main", "Glissez le bon mot sur la carte."], ["souris", "Au bout de 2 mots, passez la souris."]],
+    trouve: "Vous connaissez les 4 mots à retenir pour parler de l’évolution des objets." },
 ];

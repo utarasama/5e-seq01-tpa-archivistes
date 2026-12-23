@@ -1,8 +1,8 @@
 /* La partie en cours, et les questions qu'on peut lui poser.
    Elle est gardée sur le poste pour « Continuer », pendant 2 heures au plus.
    « Jouer » repart de zéro ; finir le TP efface la partie. Aucun nom n'est demandé. */
-const CLE = "archivistes-partie-2", DUREE = 2 * 60 * 60 * 1000;
-const neuve = () => ({ mission: 0, essais: {}, places: { 1: [], 2: [] }, ouverte: null, relire: {}, quiz: null, tour: 0, date: Date.now() });
+const CLE = "archivistes-partie-3", DUREE = 2 * 60 * 60 * 1000;
+const neuve = () => ({ mission: 0, essais: {}, places: { 1: [], 2: [], 4: [] }, ouverte: null, relire: {}, quiz: null, tour: 0, date: Date.now() });
 let partie = neuve();
 let ecran = "menu";      // menu, jeu, fin ou bonus
 let message = null;      // { type: "erreur" ou "juste", texte, ligne }
@@ -36,7 +36,8 @@ function avancement() {
   if (partie.mission === 0) return CONSOLES.filter(complete).length / 8;
   if (partie.mission === 1) return placees(1).length / 8;
   if (partie.mission === 2) return (placees(2).length + nbTrouves(QUESTIONS_LIGNEES)) / (8 + QUESTIONS_LIGNEES.length);
-  return nbTrouves(MYSTERES[0].questions) / 4;
+  if (partie.mission === 3) return nbTrouves(MYSTERES[0].questions) / 4;
+  return placees(4).length / MOTS.length;
 }
 
 function juger(id, valeur, bonne, aide, ligne) {
@@ -47,7 +48,7 @@ function juger(id, valeur, bonne, aide, ligne) {
 
 function verifierFin() { if (ecran === "jeu" && avancement() === 1) plusTard(1100, popupReussite); }
 function missionSuivante() {
-  if (partie.mission === 3) { oublier(); aller("fin"); return; }
+  if (partie.mission === MISSIONS.length - 1) { oublier(); aller("fin"); return; }
   partie.mission++;
   aller("jeu");
   popupMission();
