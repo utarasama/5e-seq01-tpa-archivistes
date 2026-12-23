@@ -33,7 +33,8 @@ function accorder(ancien, nouveau) {
 /* ---------- Morceaux d'écran ---------- */
 const picto = (nom, classe = "") => `<span class="${classe}">${dessin(nom)}</span>`;
 const badgeSouris = () => `<span class="souris">${dessin("souris")}Élève ${partie.tour % 2 + 1}</span>`;
-const image = (c, cachee) => `<img src="images/${c.id}.webp" alt="" draggable="false" ${cachee ? 'class="ombre"' : ""}>`;
+// Cachée, la console est une ombre avec un point d'interrogation, partout où elle apparaît.
+const image = (c, cachee) => `<img src="images/${c.id}.webp" alt="" draggable="false" ${cachee ? 'class="ombre"' : ""}>${cachee ? `<b class="secret">?</b>` : ""}`;
 
 function consigne(texte, dessinNom = "loupe", { compteur = "", fin = "" } = {}) {
   const m = message;

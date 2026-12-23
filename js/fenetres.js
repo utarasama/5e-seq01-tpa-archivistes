@@ -8,7 +8,8 @@ const EXEMPLES = [
   `<div class="ex ex6"><span class="ligne trou-mot"></span><span class="ligne">Un objet pour jouer</span><i><span class="rep">Jouet</span>${dessin("main")}</i></div>`,
   `<div class="ex ex5"><span class="ligne">Cette console sort en 1980.</span><span class="rep">Vrai</span><span class="rep choisie">Faux</span><span class="ligne bonne">Première sortie : <b>1975</b></span><i>${dessin("main")}</i></div>`,
 ];
-let apresPopup = null;
+const LECTURE = 1000; // temps de lecture imposé au début de chaque mission, en millisecondes
+let apresPopup = null, lecture = 0;
 function popup(contenu, { classe = "", action = null } = {}) {
   apresPopup = action;
   const d = $("popup");
@@ -16,15 +17,21 @@ function popup(contenu, { classe = "", action = null } = {}) {
   d.innerHTML = contenu;
   if (!d.open) d.showModal();
   d.scrollTop = 0;
+  // Au début d'une mission, le bouton reste gris un instant : un double-clic ne fait pas sauter la consigne.
+  clearTimeout(lecture);
+  const b = d.querySelector("[data-lecture]");
+  if (b) lecture = setTimeout(() => { b.disabled = false; b.focus(); }, LECTURE);
 }
 // Fermer (bouton, Echap) fait toujours la suite prévue : aucun élève ne reste bloqué.
 function fermerPopup() {
+  if ($("popup").querySelector("[data-lecture]:disabled")) return;
   const suite = apresPopup;
   apresPopup = null;
   $("popup").close();
   if (suite) suite();
 }
 const valider = texte => `<button class="action grande" data-fermer autofocus>${texte}</button>`;
+const validerConsigne = texte => `<button class="action grande" data-fermer data-lecture disabled>${texte}</button>`;
 
 function popupBut(texteBouton, action) {
   popup(`<p class="surtitre">Votre mission</p><h2>Rangez les archives du jeu vidéo&nbsp;!</h2>
@@ -35,7 +42,7 @@ function popupBut(texteBouton, action) {
 function tuto(surtitre, but, etapes, exemple, bouton, action = null) {
   popup(`<p class="surtitre">${surtitre}</p><h2>${but}</h2>
     <div class="explication"><ol class="etapes">${etapes.map(([p, t]) => `<li>${picto(p, "dessin")}<span>${t}</span></li>`).join("")}</ol>
-    <figure><figcaption>Exemple</figcaption>${EXEMPLES[exemple]}</figure></div>${valider(bouton)}`, { action });
+    <figure><figcaption>Exemple</figcaption>${EXEMPLES[exemple]}</figure></div>${bouton === "Commencer" ? validerConsigne(bouton) : valider(bouton)}`, { action });
 }
 function popupMission(depart = true) {
   const i = partie.mission, m = MISSIONS[i];

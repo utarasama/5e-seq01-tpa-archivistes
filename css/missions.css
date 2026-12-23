@@ -127,7 +127,8 @@ fieldset h3 { font-size: 1rem; line-height: 1.35; margin-bottom: .5rem; display:
 /* Mission 4 : la console mystère */
 .enquete { display: grid; grid-template-columns: 11rem 1fr 1.15fr; gap: .8rem; flex: 1; min-height: 11.5rem; }
 .enquete .portrait { background: var(--clair); position: relative; }
-.enquete .portrait b { position: absolute; inset: 0; display: grid; place-items: center; font: 3rem "Press Start 2P", monospace; color: var(--jaune); }
+.secret { position: absolute; inset: 0; display: grid; place-items: center; font: 3rem/1 "Press Start 2P", monospace; color: var(--jaune); }
+.frise-mystere .secret { font-size: 1.6rem; }
 .dossier { display: flex; flex-direction: column; gap: .6rem; }
 .enveloppes { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; }
 .enveloppes li { border: 3px solid #6d7086; color: #565970; padding: .2rem; font-size: .88rem; display: flex; justify-content: center; align-items: center; gap: .3rem; }
