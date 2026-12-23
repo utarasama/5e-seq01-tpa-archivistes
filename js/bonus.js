@@ -1,23 +1,17 @@
-/* Le bonus : un vrai ou faux avec preuves et trois cœurs, puis trois autres consoles mystères. */
+/* Le bonus : un vrai ou faux avec preuves et trois cœurs, puis quatre consoles mystères. */
 const TUTO_BONUS = [
   { surtitre: "Bonus, défi 1 sur 2", but: "Vrai ou faux ? Prouvez-le !",
     etapes: [["oui", "Lisez la phrase, puis choisissez « Vrai » ou « Faux »."], ["main", "Ouvrez la bonne fiche et cliquez sur la ligne qui le prouve."], ["coeur", "Une erreur coûte un cœur. Lire une fiche ne coûte rien."]] },
-  { surtitre: "Bonus, défi 2 sur 2", but: "Trois autres consoles mystères !",
+  { surtitre: "Bonus, défi 2 sur 2", but: "Quatre consoles mystères !",
     etapes: [["fiche", "Lisez l’indice."], ["oui", "Répondez pour débloquer l’indice suivant."], ["mystere", "Au bout de 4 indices, la console est dévoilée."]] },
 ];
 const VRAI_FAUX = [["vrai", "Vrai"], ["faux", "Faux"]];
 const COEURS = 3, PHRASES_PAR_PARTIE = 6;
-const mysteresBonus = MYSTERES.slice(1);
-const mystereEnCours = () => mysteresBonus.find(m => suivante(m.questions));
+const mystereEnCours = () => MYSTERES.find(m => suivante(m.questions));
 const quizReussi = () => Boolean(partie.quiz && partie.quiz.gagne);
-const bonusReussi = () => quizReussi() && mysteresBonus.every(m => m.questions.every(reussie));
+const bonusReussi = () => quizReussi() && MYSTERES.every(m => m.questions.every(reussie));
 
 /* ---------- Le tirage ---------- */
-function melanger(liste) {
-  const l = [...liste];
-  for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
-  return l;
-}
 // Partage tout le stock en paquets de 6 : autant de vraies que de fausses, dans un ordre mélangé.
 // Aucune phrase ne revient donc avant que le stock soit épuisé.
 function distribuer() {
@@ -124,7 +118,7 @@ function quiz() {
   }).join("");
   const etats = {};
   if (c) for (const [ligne] of LIGNES) etats[ligne] = z.trouvees.includes(`${c.id}-${ligne}`) ? "prouvee" : z.ratees.includes(`${c.id}-${ligne}`) ? "ratee" : "";
-  const mini = [...PAR_DATE, MYSTERES[0]].sort((a, b) => a.annee - b.annee).map(x => `<button data-cle="${x.id}" class="carte" data-ouvrir-preuve="${x.id}" aria-pressed="${x === c}" aria-label="${x.nom}, ouvrir la fiche">
+  const mini = PAR_DATE.map(x => `<button data-cle="${x.id}" class="carte" data-ouvrir-preuve="${x.id}" aria-pressed="${x === c}" aria-label="${x.nom}, ouvrir la fiche">
     <span class="photo">${image(x)}</span><span class="nom">${x.nom}</span><span class="an">${x.annee}</span></button>`).join("");
   return `<section class="fiche plein">${consigne(texte, "mystere", { compteur: `Phrase ${z.rang + 1} sur ${PHRASES_PAR_PARTIE}`, fin: coeurs() })}
     <div class="quiz ${c ? "avec-fiche" : ""}">
@@ -135,15 +129,15 @@ function quiz() {
     <p class="rappel">${c ? "Vous pouvez ouvrir une autre fiche." : "Cliquez sur une console pour ouvrir sa fiche."}</p><div class="mini-frise">${mini}</div></section>`;
 }
 function bonus() {
-  const m = mystereEnCours() || mysteresBonus[mysteresBonus.length - 1];
-  return `<div class="bonus">${quizReussi() ? enquete(m, `Console mystère ${mysteresBonus.indexOf(m) + 1} sur 3 : lisez l’indice, puis répondez.`) : quiz()}
+  const m = mystereEnCours() || MYSTERES[MYSTERES.length - 1];
+  return `<div class="bonus">${quizReussi() ? enquete(m, `Console mystère ${MYSTERES.indexOf(m) + 1} sur ${MYSTERES.length} : lisez l’indice, puis répondez.`) : quiz()}
     <div class="suite"><button class="discret" data-fin>Retour à l’écran « TP terminé »</button></div></div>`;
 }
 
 /* ---------- Fenêtres du bonus ---------- */
 function popupBonus(i, action = null) {
   const t = TUTO_BONUS[i];
-  tuto(t.surtitre, t.but, t.etapes, i ? 3 : 5, "Commencer", action);
+  tuto(t.surtitre, t.but, t.etapes, i ? 6 : 5, "Commencer", { action });
 }
 function entrerBonus() {
   // L'élève a pu quitter le bonus pendant le « Bravo ! » : sa phrase est déjà gagnée.

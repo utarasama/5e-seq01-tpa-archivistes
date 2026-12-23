@@ -70,6 +70,7 @@ let vueAffichee = null;
 function afficher() {
   document.body.dataset.ecran = ecran;
   const jeu = ecran === "jeu";
+  document.body.dataset.mission = jeu ? partie.mission + 1 : "";
   const vue = jeu ? [mission1, mission2, mission3, mission4, mission5][partie.mission] : { menu, fin, bonus }[ecran];
   if (vue !== vueAffichee) $("scene").innerHTML = vue(); else mettreAJour($("scene"), vue());
   vueAffichee = vue;
@@ -88,6 +89,7 @@ function afficher() {
 function aller(nouvelEcran) {
   clearTimeout(minuteur);
   ecran = nouvelEcran; vueAffichee = null; message = choisie = attente = nouvelle = null;
+  if (ecran === "jeu" && partie.mission === 3) ouvrirAtelier();
   afficher();
   scrollTo(0, 0);
   if (ecran === "fin") {

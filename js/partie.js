@@ -1,8 +1,8 @@
 /* La partie en cours, et les questions qu'on peut lui poser.
    Elle est gardée sur le poste pour « Continuer », pendant 2 heures au plus.
    « Jouer » repart de zéro ; finir le TP efface la partie. Aucun nom n'est demandé. */
-const CLE = "archivistes-partie-3", DUREE = 2 * 60 * 60 * 1000;
-const neuve = () => ({ mission: 0, essais: {}, places: { 1: [], 2: [], 4: [] }, ouverte: null, relire: {}, quiz: null, tour: 0, date: Date.now() });
+const CLE = "archivistes-partie-4", DUREE = 2 * 60 * 60 * 1000;
+const neuve = () => ({ mission: 0, essais: {}, places: { 1: [], 2: [], 4: [] }, ouverte: null, relire: {}, atelier: null, quiz: null, tour: 0, date: Date.now() });
 let partie = neuve();
 let ecran = "menu";      // menu, jeu, fin ou bonus
 let message = null;      // { type: "erreur" ou "juste", texte, ligne }
@@ -36,8 +36,15 @@ function avancement() {
   if (partie.mission === 0) return CONSOLES.filter(complete).length / 8;
   if (partie.mission === 1) return placees(1).length / 8;
   if (partie.mission === 2) return (placees(2).length + nbTrouves(QUESTIONS_LIGNEES)) / (8 + QUESTIONS_LIGNEES.length);
-  if (partie.mission === 3) return nbTrouves(MYSTERES[0].questions) / 4;
+  if (partie.mission === 3) return partie.atelier ? partie.atelier.faits / partie.atelier.ordre.length : 0;
   return placees(4).length / MOTS.length;
+}
+
+// Une copie de la liste, dans un ordre tiré au hasard.
+function melanger(liste) {
+  const l = [...liste];
+  for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
+  return l;
 }
 
 function juger(id, valeur, bonne, aide, ligne) {

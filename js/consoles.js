@@ -22,7 +22,7 @@ const CONSOLES = [
 ];
 
 
-// Les consoles mystères : la première est la mission 4, les suivantes sont dans le bonus.
+// Les consoles mystères : les 4 défis de la fin du bonus.
 // Chaque indice mène à une question. La place sur la frise se calcule avec l'année.
 const MYSTERES = [
   { id: "saturn", nom: "Saturn", fabricant: "Sega (Japon)", annee: 1994, support: "disque",

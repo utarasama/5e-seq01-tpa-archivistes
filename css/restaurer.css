@@ -1,4 +1,5 @@
-/* Mission « Restaurer » */
+/* Mission 4, Restaurer. Le sol et le héros du bas laissent leur place à la manette. */
+body[data-mission="4"] footer { display: none; }
 .restaurer { gap: .6rem; }
 .atelier { flex: 1; display: grid; grid-template-columns: 1fr 1.35fr; gap: .8rem; }
 .cote { display: flex; flex-direction: column; gap: .6rem; }
@@ -39,7 +40,6 @@
 .piece.faux { background: #fbdcd6; border-color: var(--rouge); }
 .piece.bon { background: #9fe0b0; border-color: var(--vert); }
 .piece .marque { position: absolute; top: .3rem; right: .3rem; width: 1.2rem; }
-.missions li button { background: none; border: 0; padding: 0; font: inherit; color: inherit; }
 .bilan-pieces { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-top: 1rem; }
 .bilan-pieces li { background: #fff; border: 3px solid var(--encre); padding: .6rem; line-height: 1.4; }
 .bilan-pieces img { display: block; height: 5.4rem; margin: 0 auto .4rem; }
@@ -48,6 +48,5 @@
 .ex7 i { animation: ex-moteur var(--t) infinite; }
 .ex7 .rep { width: 6.4rem; }
 @keyframes ex-moteur { 0%, 15% { left: 4%; top: 3.4rem; } 55%, 100% { left: 38%; top: 6rem; } }
-.sans-sol { min-height: 1.2rem; }
 @media (max-width: 899px) { .atelier { grid-template-columns: 1fr; } .pieces { grid-template-columns: 1fr; } .banc { min-height: 20rem; } }
-.outils button { background: var(--jaune); font-size: 1.3rem; }
+

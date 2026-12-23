@@ -11,7 +11,7 @@ const zigzag = (x0, x1, y) => trace([[x0, y], [x0 + 8, y], ...Array.from({ lengt
 /* ---------- Les trois pièces ---------- */
 const lame = (cx, haut) => `M${cx - 72} 444 C${cx - 66} 410 ${cx - 40} ${haut} ${cx} ${haut} C${cx + 40} ${haut} ${cx + 66} 410 ${cx + 72} 444`;
 const PIECES = {
-  contact: { nom: "Contact", role: "Il se ferme : 0 ou 1.",
+  contact: { nom: "Contact", role: "Il se ferme : 0 ou&nbsp;100&nbsp;%.",
     fixe: `<path d="M74 458H546V474H74Z" fill="${MOYEN}" ${TRAIT}/><path d="M100 474h20v66h-20zM500 474h20v66h-20z" fill="#111"/>
       ${[164, 456].map((cx, i) => `<path id="plot${i}" d="M${cx - 24} 458V402H${cx + 24}V458Z" fill="${MOYEN}" ${TRAIT}/><path id="lame${i}" d="${lame(cx, 384)}" fill="none" stroke="#111" stroke-width="12" stroke-linecap="round"/>`).join("")}`,
     mobile: `<path d="M296 268H324V340H296Z" fill="#fff" ${TRAIT}/><path d="M150 332H470V356H150Z" fill="#fff" ${TRAIT}/><path d="M146 354H184L178 378H152ZM436 354H474L468 378H442Z" fill="#fff" ${TRAIT}/>`,
@@ -19,7 +19,7 @@ const PIECES = {
   resistance: (() => {
     const angles = Array.from({ length: 27 }, (_, i) => -52 + 4 * i);
     const arc = `<path d="${trace([...angles.map(a => polaire(a, 192)), ...angles.reverse().map(a => polaire(a, 244))])}Z" fill="${PALE}" ${TRAIT}/><path d="${trace(Array.from({ length: 27 }, (_, i) => polaire(-49 + 98 * i / 26, 218 + (i % 26 ? 15 * (-1) ** i : 0))))}" fill="none" ${TRAIT}/>`;
-    return { nom: "Résistance", role: "Elle varie : de 0 à 1.",
+    return { nom: "Résistance", role: "Elle varie : de 0 à&nbsp;100&nbsp;%.",
       fixe: arc + [-52, 52].map(a => { const [x, y] = polaire(a, 218), s = Math.sign(a); return `<path d="M${x} ${y}L${x + 26 * s} ${y + 6}V540" fill="none" stroke="#111" stroke-width="9" stroke-linejoin="round"/>`; }).join(""),
       mobile: `<path d="M292 268H328L324 424H296Z" fill="#fff" ${TRAIT}/><path d="M288 420H332L310 474Z" fill="#111"/>`,
       icone: `<svg viewBox="95 372 430 150" aria-hidden="true">${arc}</svg>` };
