@@ -17,7 +17,9 @@ Copiez `5e-seq01-tpa-archivistes.html` sur les PC ou sur le réseau, puis double
 3. **Regrouper :** former les lignées à cartouche et à disque, puis répondre à 3 questions.
 4. **Mystère :** situer une console sans nom ni date grâce à 4 indices.
 
-L'écran « TP terminé » propose un bonus de 6 vrai ou faux.
+L'écran « TP terminé » propose un bonus : 6 vrai ou faux, puis 3 autres consoles mystères.
+
+Après une erreur dans la mission 1, l'élève doit cliquer sur la ligne de la fiche qui donne la réponse avant de réessayer. Le TP ne joue aucun son.
 
 ## Modifier le TP
 
@@ -33,6 +35,9 @@ L'année retenue est celle de la **première sortie mondiale**, comme dans les d
 | Game Boy | 21/04/1989, Japon | cartouche | [Wikipédia](https://en.wikipedia.org/wiki/Game_Boy) |
 | Super Nintendo | 21/11/1990, Japon | cartouche | [Wikipédia](https://en.wikipedia.org/wiki/16-bit_era) |
 | Saturn (console mystère) | 22/11/1994, Japon | disque (CD-ROM) | [Wikipédia](https://en.wikipedia.org/wiki/Sega_Saturn) |
+| Nintendo DS (bonus) | 21/11/2004, Amérique du Nord | cartouche (« carte de jeu ») | [Wikipédia](https://en.wikipedia.org/wiki/Nintendo_DS) |
+| PlayStation 3 (bonus) | 11/11/2006, Japon | disque (Blu-ray) | [Wikipédia](https://en.wikipedia.org/wiki/PlayStation_3) |
+| PlayStation Vita (bonus) | 17/12/2011, Japon | cartouche (« carte de jeu ») | [Wikipédia](https://en.wikipedia.org/wiki/PlayStation_Vita) |
 | Dreamcast | 27/11/1998, Japon | disque (GD-ROM) | [Wikipédia](https://en.wikipedia.org/wiki/Sixth_generation_era) |
 | PlayStation 2 | 04/03/2000, Japon | disque (DVD, CD) | [Wikipédia](https://en.wikipedia.org/wiki/Sixth_generation_era) |
 | GameCube | 14/09/2001, Japon | disque | [Wikipédia](https://en.wikipedia.org/wiki/Sixth_generation_era) |
@@ -41,4 +46,4 @@ L'année retenue est celle de la **première sortie mondiale**, comme dans les d
 
 ## Crédits
 
-Photos : Evan-Amos, [Wikimedia Commons](https://commons.wikimedia.org/wiki/User:Evan-Amos), domaine public, sauf la Dreamcast ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), recadrée). La licence de la [photo de la Saturn](https://commons.wikimedia.org/wiki/File:Sega-Saturn-Console-Set-Mk1.png) reste à vérifier : Commons limitait nos requêtes. Polices Lexend et Press Start 2P : licence SIL OFL, dans `sources/polices/`.
+Photos : Evan-Amos, [Wikimedia Commons](https://commons.wikimedia.org/wiki/User:Evan-Amos), domaine public, sauf la Dreamcast ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), recadrée). Il reste à confirmer la licence des photos de la [Saturn](https://commons.wikimedia.org/wiki/File:Sega-Saturn-Console-Set-Mk1.png) et de la [Nintendo DS](https://commons.wikimedia.org/wiki/File:Nintendo-DS-Fat-Blue.jpg) : Commons limitait nos requêtes. Polices Lexend et Press Start 2P : licence SIL OFL, dans `sources/polices/`.
