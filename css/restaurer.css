@@ -1,0 +1,53 @@
+/* Mission « Restaurer » */
+.restaurer { gap: .6rem; }
+.atelier { flex: 1; display: grid; grid-template-columns: 1fr 1.35fr; gap: .8rem; }
+.cote { display: flex; flex-direction: column; gap: .6rem; }
+.archive { position: relative; display: grid; grid-template-columns: 6.6rem 1fr; gap: .9rem; align-items: center; background: #fff7da; border: 3px solid var(--encre); padding: .5rem .8rem; min-height: 7.4rem; }
+.exterieur { position: relative; height: 6rem; }
+.exterieur img { position: absolute; width: 100%; height: 100%; object-fit: contain; }
+.archive p { font-size: 1.12rem; line-height: 1.4; }
+.archive .tampon { font-size: .66rem; padding: .5rem .35rem; outline-width: 3px; top: 50%; left: 3.9rem; right: auto; transform: translate(-50%, -50%) rotate(-9deg); }
+.archive .pose { animation: tampon .32s cubic-bezier(.2, .8, .3, 1); }
+.etabli { flex: 1; display: grid; grid-template-columns: 1fr 7.4rem; border: 3px solid var(--encre); background: var(--clair); }
+.banc { position: relative; min-height: 17rem; touch-action: none; user-select: none; }
+.banc svg { position: absolute; inset: .3rem; width: calc(100% - .6rem); height: calc(100% - .6rem); font-family: Lexend, sans-serif; overflow: visible; }
+.banc.geste { cursor: grab; }
+.banc.geste:active { cursor: grabbing; }
+.banc:focus-visible { outline: 4px solid var(--bleu); }
+.banc.geste #levier { filter: drop-shadow(0 0 7px var(--jaune)) drop-shadow(0 0 4px var(--jaune)); }
+.banc:not(.geste) #fleche { display: none; }
+#fleche { animation: montre 1.1s ease-in-out infinite alternate; }
+@keyframes montre { to { transform: translateX(26px); } }
+.banc.geste #manette-mobile:hover { filter: drop-shadow(0 0 6px var(--jaune)); }
+.banc.survol { border: 0; outline: 4px solid var(--encre); }
+.signal { border-left: 3px solid var(--encre); background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: .5rem .3rem; text-align: center; line-height: 1.2; }
+.jauge { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .15rem; margin: .4rem 0; font-weight: 700; }
+.tube { flex: 1; width: 2.2rem; border: 3px solid var(--encre); background: var(--clair); display: flex; }
+.tube i { flex: 1; background: var(--jaune); transform-origin: bottom; transform: scaleY(0); }
+.signal output { font-size: 1.5rem; font-weight: 700; line-height: 1; }
+.televiseur { flex: 1; background: var(--encre); border: .5rem solid var(--encre); display: grid; place-items: center; overflow: hidden; }
+.televiseur canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.pieces { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: .6rem; }
+.piece { position: relative; background: #fff; border: 3px solid var(--encre); box-shadow: 0 .25rem 0 var(--encre); padding: .4rem .5rem; min-height: 6rem; text-align: left; display: grid; grid-template-columns: 4.6rem 1fr; gap: .6rem; align-items: center; line-height: 1.25; cursor: grab; touch-action: none; user-select: none; transition: background-color .25s, border-color .25s; }
+.dessin-piece svg { width: 100%; max-height: 4rem; font-family: Lexend, sans-serif; }
+.piece b, .piece small { display: block; }
+.piece b { font-size: 1.08rem; }
+.piece small { font-size: .95rem; }
+.piece:hover:enabled { background: #fff0b8; }
+.piece[aria-pressed=true] { background: var(--jaune); }
+.piece:disabled { cursor: default; color: inherit; }
+.piece.faux { background: #fbdcd6; border-color: var(--rouge); }
+.piece.bon { background: #9fe0b0; border-color: var(--vert); }
+.piece .marque { position: absolute; top: .3rem; right: .3rem; width: 1.2rem; }
+.missions li button { background: none; border: 0; padding: 0; font: inherit; color: inherit; }
+.bilan-pieces { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-top: 1rem; }
+.bilan-pieces li { background: #fff; border: 3px solid var(--encre); padding: .6rem; line-height: 1.4; }
+.bilan-pieces img { display: block; height: 5.4rem; margin: 0 auto .4rem; }
+.bilan-pieces b, .bilan-pieces span { display: block; }
+.ex7 .boite { left: 28%; top: 5.4rem; width: 44%; height: 4.4rem; }
+.ex7 i { animation: ex-moteur var(--t) infinite; }
+.ex7 .rep { width: 6.4rem; }
+@keyframes ex-moteur { 0%, 15% { left: 4%; top: 3.4rem; } 55%, 100% { left: 38%; top: 6rem; } }
+.sans-sol { min-height: 1.2rem; }
+@media (max-width: 899px) { .atelier { grid-template-columns: 1fr; } .pieces { grid-template-columns: 1fr; } .banc { min-height: 20rem; } }
+.outils button { background: var(--jaune); font-size: 1.3rem; }
