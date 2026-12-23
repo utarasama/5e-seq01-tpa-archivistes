@@ -1,0 +1,48 @@
+/* Fenêtre étroite : la fiche passe sous les étagères */
+@media (max-width: 899px) {
+  html { font-size: 16px; }
+  .duo { grid-template-columns: 1fr; }
+  header { flex-wrap: wrap; }
+  .missions { width: 100%; flex-wrap: wrap; padding: .5rem; border-top: 4px solid var(--encre); }
+  .case .photo { flex-basis: 6rem; }
+  .outils { border-left: 0; }
+  .lignees { grid-template-columns: 1fr; }
+  .reserve { grid-template-columns: repeat(4, 1fr); }
+  .frise { flex-wrap: wrap; }
+  .periode { flex: 1 1 calc(var(--n) * 7rem); }
+  .enquete { grid-template-columns: 9rem 1fr; }
+  .enquete fieldset { grid-column: 1 / -1; }
+  .frise-mystere { flex-wrap: wrap; }
+  .frise-mystere .carte { flex: 1 0 14%; min-height: 8rem; }
+  .trou { flex-basis: 2.8rem; }
+  .vignettes { grid-template-columns: 1fr 1fr; }
+  .explication { grid-template-columns: 1fr; }
+  .grille-finale { grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); }
+  .mini-frise { grid-template-columns: repeat(5, 1fr); }
+  .quiz h3, .avec-fiche h3 { font-size: 1.4rem; }
+  .illustration { min-height: 0; }
+  .memos { grid-template-columns: 1fr 1fr; }
+  .etiquettes { grid-template-columns: 1fr 1fr; }
+  .avec-fiche { grid-template-columns: 1fr; }
+  .bonus .consigne { flex-wrap: wrap; }
+  .grille-finale > * { grid-area: auto !important; }
+  .grille-finale .etiquette { grid-column: 1 / -1 !important; flex-direction: row; }
+  .enseigne h1 { font-size: clamp(16px, 4.4vw, 32px); }
+}
+@media (max-width: 560px) {
+  .meuble { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+  .haut, .questions, .lignees, .enquete, .revelation { grid-template-columns: 1fr; }
+  .enquete .portrait { min-height: 9rem; }
+  .reserve { grid-template-columns: 1fr 1fr; }
+  .enveloppes { grid-template-columns: 1fr 1fr; }
+  dialog { padding: 1rem; }
+  .arrivee { margin: -1rem -1rem 1rem; }
+  .gros { font-size: 1.2rem; }
+  dl > div { grid-template-columns: 1fr; gap: 0; }
+  .consigne { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heros { transition: none; }
+  *, *::before { animation: none !important; }
+  .coureur { left: 30%; }
+}

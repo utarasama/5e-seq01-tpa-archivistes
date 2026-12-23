@@ -1,0 +1,58 @@
+/* Menu principal */
+.menu { position: relative; overflow: hidden; background: #8fd3f4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem; padding: 1.5rem 1rem 9rem; }
+.enseigne { position: relative; background: #fff; border: 8px solid var(--encre); padding: 1.2rem 2.6rem; text-align: center; }
+.enseigne .niveau { font-size: 1.1rem; margin-bottom: .8rem; }
+.enseigne h1 { font: 2.1rem/1.5 "Press Start 2P", monospace; }
+.menu nav { position: relative; display: flex; flex-direction: column; align-items: center; gap: .8rem; }
+.gros { font: 1.7rem/1 "Press Start 2P", monospace; background: var(--jaune); border: 6px solid var(--encre); padding: 1.1rem 2.6rem; box-shadow: 0 .5rem 0 var(--encre); animation: clin 1.2s steps(2) infinite; }
+.gros:hover { background: #ffe48a; }
+.moyen { background: #fff; border: 4px solid var(--encre); padding: .5rem 1.4rem; font-weight: 700; font-size: 1.1rem; min-height: 44px; }
+.moyen small { font-weight: 400; font-size: .95rem; }
+.moyen:hover { background: #fff0b8; }
+@keyframes clin { 50% { background: #ffe48a; } }
+.decor { position: absolute; inset: 0; }
+.decor::after { content: ""; position: absolute; inset: auto 0 0; height: 4.5rem; background: linear-gradient(#5bb04a 0 1rem, transparent 1rem), linear-gradient(#a8653a 4px, transparent 4px) 0 1rem / 100% 3.5rem, repeating-linear-gradient(90deg, #a8653a 0 4px, #c57f4b 4px 64px); }
+.decor > * { position: absolute; }
+.nuage { width: 11rem; animation: nuage 60s linear infinite; }
+.n1 { top: 8%; } .n2 { top: 26%; width: 8rem; animation-delay: -25s; } .n3 { top: 48%; animation-delay: -42s; }
+@keyframes nuage { from { transform: translateX(-12rem); } to { transform: translateX(100vw); } }
+.arbre { width: 8rem; bottom: 4.4rem; } .a1 { left: 6%; } .a2 { right: 20%; width: 6rem; }
+.decor .mat { width: 6.5rem; bottom: 4.4rem; right: 5%; }
+.coureur { width: 5rem; bottom: 4.4rem; animation: course 14s steps(90) infinite; }
+.coureur svg { animation: pas .3s steps(2) infinite; }
+@keyframes course { from { left: -6rem; } 85%, to { left: calc(95% - 12rem); } }
+
+/* Ecran de fin : un bandeau vert à repérer de loin, le reste sur fond blanc */
+.paillettes { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; }
+.devant { z-index: 20; }
+.annonce .paillettes { position: absolute; }
+.annonce > :not(canvas) { position: relative; }
+.fin { display: flex; flex-direction: column; background: #fff; }
+.annonce { position: relative; overflow: hidden; background: #1f7a3d; color: #fff; flex: 1; display: flex; align-items: center; justify-content: center; gap: 3vw; padding: 1rem; text-align: center; }
+.annonce h1 { font: clamp(26px, min(5vw, 9vh), 110px)/1.2 "Press Start 2P", monospace; text-shadow: .06em .06em 0 #0f4a22; }
+.annonce p { font-size: 1.6rem; font-weight: 700; margin-top: .4rem; text-shadow: 0 0 .3rem #0f4a22, 0 0 .3rem #0f4a22; }
+.annonce .champion { width: min(9vw, 16vh); flex: none; animation: saut .7s steps(4) infinite alternate; }
+.resultat { border-top: 8px solid var(--encre); padding: .7rem 1.6rem; display: grid; gap: .6rem; }
+.grille-finale { display: grid; grid-template-columns: 8.5rem repeat(var(--n), 1fr); gap: .4rem; }
+.grille-finale .carte { min-height: 4.6rem; padding: .15rem; }
+.grille-finale .carte .photo { min-height: 2rem; }
+.etiquette { grid-column: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; background: var(--clair); font-weight: 700; text-align: center; line-height: 1.25; padding: .3rem; }
+.etiquette svg { width: 2.2rem; }
+.fin .memos { flex: none; gap: .6rem; }
+.fin .memo { grid-template: auto 1fr / 7.6rem 1fr; cursor: default; }
+.fin .memo h3 { grid-column: 1 / -1; font-size: 1.1rem; padding: .15rem; }
+.fin .illustration { padding: .3rem; min-height: 0; }
+.fin .illustration > svg { height: 2.6rem; }
+.fin .illustration:has(.photo) { display: grid; grid-template-columns: 1fr 1fr; gap: .2rem; }
+.fin .groupe { grid-column: 1 / -1; }
+.fin .groupe { gap: .25rem; }
+.fin .groupe svg { height: 1.5rem; }
+.fin .illustration .photo { height: 2.1rem; }
+.fin .sens-mot { min-height: 0; gap: .1rem; text-align: left; padding: .35rem .5rem; align-content: center; font-size: .95rem; }
+.fin .definition { font-size: 1rem; line-height: 1.25; }
+.suite { display: flex; justify-content: center; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.suite .action { margin: 0; }
+.jaune { background: var(--jaune); color: var(--encre); font-size: 1.15rem; }
+.jaune:hover { background: #ffe48a; }
+.discret { background: #fff; border: 3px solid var(--encre); padding: .3rem .9rem; min-height: 2.5rem; font-weight: 700; }
+.discret:hover { background: #fff0b8; }
