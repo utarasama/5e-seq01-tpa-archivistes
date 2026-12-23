@@ -20,7 +20,7 @@ function enquete(m, texte) {
   const frise = trou(0) + PAR_DATE.map((c, i) => carteFixe(c) + trou(i + 1)).join("");
   return `<section class="fiche plein">${consigne(aPlacer ? "Lisez l’indice, puis cliquez sur un signe + de la frise." : texte, "mystere")}
     <div class="enquete">
-      ${aPlacer ? carteMobile(m.id, "Mystère", "?", true) : `<div class="portrait" data-cle="portrait-${m.id}">${image(m, true)}<b>?</b></div>`}
+      ${aPlacer ? carteMobile(m.id, "Mystère", "?", true) : `<div class="portrait" data-cle="portrait-${m.id}">${image(m, true)}</div>`}
       <div class="dossier"><ol class="enveloppes">${m.questions.map((x, i) => `<li class="${reussie(x) ? "lu" : i === n ? "ouvert" : ""}">${reussie(x) ? dessin("oui") : ""}Indice ${i + 1}</li>`).join("")}</ol>
         <p class="texte-indice">${dessin("fiche")}<span>${q.indice}</span></p></div>
       ${q.choix ? question(q, q.choix) : `<fieldset class="ou ${q.id === attente ? "gagnee" : ""}"><h3>${q.titre}</h3><p><span class="plus">+</span>Cliquez sur le bon signe + de la frise.</p></fieldset>`}

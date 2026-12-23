@@ -13,6 +13,7 @@ dialog h2:focus { outline: 0; }
 .astuce { display: flex; justify-content: center; align-items: center; gap: .7rem; }
 .astuce svg { width: 1.3rem; }
 .grande { margin: 1rem auto 0; display: block; font-size: 1.3rem; padding: .6rem 2.4rem; box-shadow: 0 .3rem 0 var(--encre); }
+.grande:disabled { background: #c9cede; color: #565970; border-color: #8d99ae; box-shadow: 0 .3rem 0 #8d99ae; cursor: default; }
 .explication { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.2rem; margin-top: 1rem; text-align: left; }
 .etapes { list-style: none; counter-reset: e; display: grid; gap: .6rem; }
 .etapes li { counter-increment: e; display: grid; grid-template-columns: 2rem 3.6rem 1fr; gap: .8rem; align-items: center; background: var(--clair); padding: .5rem .8rem; font-size: 1.1rem; line-height: 1.4; }

@@ -31,6 +31,7 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => {
   if (e.key === "Enter" && e.target.matches("div[data-depot], div[data-ligne]")) e.target.click();
 });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("popup").open) { e.preventDefault(); fermerPopup(); } });
 $("popup").addEventListener("cancel", e => { e.preventDefault(); fermerPopup(); });
 
 /* Raccourci du professeur : #mission-3 à la fin de l'adresse ouvre directement la mission 3 (ou #fin). */
