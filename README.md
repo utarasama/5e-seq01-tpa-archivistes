@@ -4,7 +4,7 @@ TP de technologie 5e : enquêter sur 8 consoles de jeux, les classer sur une fri
 
 ## Utiliser le TP en classe
 
-Copiez `5e-seq01-tpa-archivistes.html` sur les PC ou sur le réseau, puis double-cliquez dessus. Il s'ouvre dans Edge et marche sans Internet.
+Copiez **le dossier entier** sur les PC ou sur le réseau, puis double-cliquez sur `5e-seq01-tpa-archivistes.html`. Le TP s'ouvre dans Edge et marche sans Internet. Le fichier HTML seul ne suffit pas : il a besoin des dossiers `css`, `js`, `images` et `polices`.
 
 - **Jouer** repart toujours de zéro. **Continuer** reprend une partie interrompue sur ce poste depuis moins de 2 heures.
 - Le TP ne demande aucun nom. Seule la partie en cours est gardée sur le poste, et elle s'efface quand le TP est terminé.
@@ -17,13 +17,30 @@ Copiez `5e-seq01-tpa-archivistes.html` sur les PC ou sur le réseau, puis double
 3. **Regrouper :** former les lignées à cartouche et à disque, puis répondre à 3 questions.
 4. **Mystère :** situer une console sans nom ni date grâce à 4 indices.
 
-L'écran « TP terminé » propose un bonus : 6 vrai ou faux, puis 3 autres consoles mystères.
+L'écran « TP terminé » propose un bonus en 2 défis :
+
+- **Vrai ou faux :** 6 phrases tirées dans un stock de 18. L'élève répond, puis prouve sa réponse en cliquant sur la bonne ligne d'une fiche (jusqu'à 4 lignes). Il a 3 cœurs, et une erreur en coûte un. Sans cœur, il rejoue avec 6 nouvelles phrases.
+- **Consoles mystères :** 3 autres consoles à situer, comme dans la mission 4.
 
 Après une erreur dans la mission 1, l'élève doit cliquer sur la ligne de la fiche qui donne la réponse avant de réessayer. Le TP ne joue aucun son.
 
 ## Modifier le TP
 
-Les textes, dates, consignes et réponses sont dans `sources/consoles.js`. Après un changement, `python3 construire.py` refabrique le fichier HTML. Ne modifiez pas le fichier HTML directement : il serait écrasé.
+Modifiez les fichiers, enregistrez, puis rechargez la page. Il n'y a rien à installer ni à assembler.
+
+| Pour changer | Fichier |
+|---|---|
+| Les consoles, leurs dates et les indices des consoles mystères | `js/consoles.js` |
+| Les consignes des 4 missions | `js/textes.js` |
+| Les phrases du vrai ou faux et leurs preuves | `js/phrases.js` |
+| Une mission | `js/mission1.js` à `js/mission4.js` |
+| Le bonus, le nombre de cœurs | `js/bonus.js` |
+| Le menu et l'écran de fin | `js/menu.js` |
+| Les pop-ups | `js/fenetres.js` |
+| Les dessins en pixels | `js/dessins.js` |
+| Les couleurs et la mise en page | `css/` |
+
+Les scripts sont chargés dans l'ordre par la page HTML, sans modules : Edge bloque les modules quand la page est ouverte d'un double-clic.
 
 ## Dates et supports
 
@@ -46,4 +63,4 @@ L'année retenue est celle de la **première sortie mondiale**, comme dans les d
 
 ## Crédits
 
-Photos : Evan-Amos, [Wikimedia Commons](https://commons.wikimedia.org/wiki/User:Evan-Amos), domaine public, sauf la Dreamcast ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), recadrée). Il reste à confirmer la licence des photos de la [Saturn](https://commons.wikimedia.org/wiki/File:Sega-Saturn-Console-Set-Mk1.png) et de la [Nintendo DS](https://commons.wikimedia.org/wiki/File:Nintendo-DS-Fat-Blue.jpg) : Commons limitait nos requêtes. Polices Lexend et Press Start 2P : licence SIL OFL, dans `sources/polices/`.
+Photos : Evan-Amos, [Wikimedia Commons](https://commons.wikimedia.org/wiki/User:Evan-Amos), domaine public, sauf la Dreamcast ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), recadrée). Il reste à confirmer la licence des photos de la [Saturn](https://commons.wikimedia.org/wiki/File:Sega-Saturn-Console-Set-Mk1.png) et de la [Nintendo DS](https://commons.wikimedia.org/wiki/File:Nintendo-DS-Fat-Blue.jpg) : Commons limitait nos requêtes. Polices Lexend et Press Start 2P : licence SIL OFL, dans `polices/`.

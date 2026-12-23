@@ -1,0 +1,37 @@
+/* Bonus : la phrase d'abord, la frise en petit */
+.bonus { display: flex; flex-direction: column; gap: .7rem; padding: .9rem 0 .7rem; }
+.bonus .plein { flex: 1; }
+.quiz { flex: 1; display: grid; gap: .8rem; }
+.avec-fiche { grid-template-columns: 1.15fr 1fr; }
+.quiz fieldset { padding: 1rem 1.6rem; min-height: 18rem; }
+.quiz h3 { flex: 1; justify-content: center; text-align: center; font-size: 2.1rem; line-height: 1.35; margin-bottom: .8rem; }
+.avec-fiche h3 { font-size: 1.65rem; }
+.quiz .choix { flex: none; gap: 1.2rem; width: min(46rem, 100%); margin: 0 auto; }
+.quiz .choix button { min-height: 5.4rem; font-size: 1.9rem; }
+.quiz .choix button[aria-pressed=true]:not(.bon) { background: var(--jaune); }
+.preuves { text-align: center; font-weight: 700; font-size: 1.15rem; margin-top: .6rem; }
+.cachees { visibility: hidden; }
+.preuve { border: 3px solid var(--encre); padding: .7rem .8rem; }
+.preuve .entete { display: flex; align-items: center; gap: .9rem; margin-bottom: .4rem; }
+.vignette { position: relative; width: 6.5rem; height: 4rem; }
+.vignette img { width: 100%; height: 100%; object-fit: contain; }
+.preuve dl > div { position: relative; padding-block: .55rem; padding-right: 2.4rem; transition: background-color .25s; }
+.preuve dl .marque { position: absolute; right: .6rem; top: .65rem; width: 1.3rem; }
+.preuve dl .prouvee { background: #9fe0b0; cursor: default; }
+.preuve dl .ratee { background: #fbdcd6; cursor: default; }
+.rappel { text-align: center; margin-bottom: -.3rem; }
+.mini-frise { display: grid; grid-template-columns: repeat(9, 1fr); gap: .4rem; }
+.mini-frise .carte { background: var(--clair); border: 2px solid #6d7086; }
+.mini-frise .carte:hover { background: #fff0b8; }
+.mini-frise .carte[aria-pressed=true] { background: var(--jaune); border-color: var(--encre); }
+.mini-frise .carte .photo { min-height: 2.4rem; }
+
+/* Les cœurs */
+.coeurs { flex: none; display: flex; gap: .35rem; background: #fff; border: 3px solid var(--encre); padding: .3rem .5rem; }
+.consigne .coeurs svg { width: 1.6rem; }
+.perdu { animation: clignote 1.2s steps(1); }
+@keyframes clignote { 0%, 40%, 80% { opacity: 1; } 20%, 60% { opacity: .1; } }
+.grands-coeurs { display: flex; justify-content: center; margin: .3rem 0 .8rem; }
+.grands-coeurs .coeurs { padding: .7rem 1rem; gap: .8rem; }
+.grands-coeurs svg { width: 4rem; }
+.grands-coeurs .perdu { animation: none; }

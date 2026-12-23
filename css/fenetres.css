@@ -1,0 +1,64 @@
+/* Pop-ups */
+dialog { border: 6px solid var(--encre); padding: 1.4rem 1.8rem; width: min(58rem, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; background: #fff; color: var(--encre); box-shadow: .7rem .7rem 0 rgb(34 34 59 / .5); text-align: center; }
+dialog::backdrop { background: rgb(34 34 59 / .72); }
+dialog h2 { font-size: 1.75rem; }
+dialog h2:focus { outline: 0; }
+.surtitre { font: .8rem/1.6 "Press Start 2P", monospace; color: var(--rouge); margin-bottom: .4rem; }
+.intro { font-size: 1.2rem; margin: .4rem auto 0; max-width: 34em; }
+.vignettes { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin: 1rem 0; }
+.vignettes li { border: 4px solid var(--encre); background: var(--clair); padding: .8rem .6rem; display: flex; flex-direction: column; align-items: center; gap: .4rem; line-height: 1.4; }
+.vignettes .dessin, .etapes .dessin { height: 3.4rem; display: grid; place-items: center; }
+.vignettes svg, .etapes svg { height: 3.4rem; max-width: 4.4rem; }
+.vignettes b { font-size: 1.1rem; }
+.astuce { display: flex; justify-content: center; align-items: center; gap: .7rem; }
+.astuce svg { width: 1.3rem; }
+.grande { margin: 1rem auto 0; display: block; font-size: 1.3rem; padding: .6rem 2.4rem; box-shadow: 0 .3rem 0 var(--encre); }
+.explication { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.2rem; margin-top: 1rem; text-align: left; }
+.etapes { list-style: none; counter-reset: e; display: grid; gap: .6rem; }
+.etapes li { counter-increment: e; display: grid; grid-template-columns: 2rem 3.6rem 1fr; gap: .8rem; align-items: center; background: var(--clair); padding: .5rem .8rem; font-size: 1.1rem; line-height: 1.4; }
+.etapes li::before { content: counter(e); width: 2rem; height: 2rem; border-radius: 50%; background: var(--bleu); color: #fff; font-weight: 700; display: grid; place-items: center; }
+.etapes .dessin svg { height: 2.6rem; }
+figure { margin: 0; border: 4px solid var(--encre); display: flex; flex-direction: column; }
+figcaption { background: var(--encre); color: #fff; padding: .15rem .8rem; font-weight: 700; }
+.ex { position: relative; flex: 1; min-height: 11.5rem; background: #8fd3f4; overflow: hidden; --t: 4s; }
+.ex > * { position: absolute; }
+.rep, .ligne, .boite { background: #fff; border: 3px solid var(--encre); display: grid; place-items: center; font-weight: 700; }
+.ex .rep { width: 5.4rem; height: 3.2rem; }
+.ex .rep svg { width: 1.8rem; }
+.ligne { display: block; font-weight: 400; padding: .3rem .7rem; left: 6%; right: 6%; top: 1rem; text-align: center; }
+.ex i { z-index: 2; }
+.ex i > svg:last-child { width: 2.4rem; position: absolute; left: 2.6rem; top: 1.7rem; }
+.ex1 .rep, .ex4 .rep { top: 6rem; left: 12%; }
+.ex1 .bonne, .ex4 .bonne { left: 56%; animation: ex-bonne var(--t) infinite; }
+.ex1 i, .ex4 i { left: 56%; top: 6rem; animation: ex-pointe var(--t) infinite; }
+.ex2 > .rep { top: 7rem; left: 4%; }
+.ex2 > .creux { left: 36%; border-style: dashed; background: none; }
+.ex2 > .rep:nth-child(3) { left: 68%; }
+.ex2 i { left: 36%; top: 7rem; animation: ex-glisse var(--t) infinite; }
+.ex5 .ligne { top: .7rem; }
+.ex5 .rep { top: 3.7rem; left: 14%; height: 2.6rem; }
+.ex5 .choisie { left: 56%; background: var(--jaune); }
+.ex5 .bonne { top: 7.8rem; animation: ex-bonne var(--t) infinite; }
+.ex5 i { left: 44%; top: 7.6rem; animation: ex-pointe var(--t) infinite; }
+.ex3 .boite { width: 40%; height: 5.4rem; bottom: .8rem; left: 6%; background: #d9effb; border-style: dashed; }
+.ex3 .boite svg { width: 2.2rem; opacity: .45; }
+.ex3 .boite:nth-child(2) { left: 54%; }
+.ex3 i { left: 58%; top: 6.4rem; animation: ex-glisse var(--t) infinite; }
+@keyframes ex-bonne { 0%, 55% { background: #fff; } 60%, 95% { background: #9fe0b0; } }
+@keyframes ex-pointe { 0% { transform: translate(-9rem, -3.5rem); } 45%, 100% { transform: none; } 52% { transform: scale(.85); } 58% { transform: none; } }
+@keyframes ex-glisse { 0%, 12% { transform: translate(-4rem, -5.6rem); } 55%, 100% { transform: none; } }
+.revelation { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1rem; text-align: left; margin-top: .6rem; }
+.revelation .portrait { background: var(--clair); position: relative; min-height: 10rem; }
+.revelation h3 { font-size: 1.3rem; margin-bottom: .3rem; }
+
+.reussite { background: #d3efd9; border-color: var(--encre); }
+.arrivee { height: 8.6rem; margin: -1.4rem -1.8rem 1rem; background: #8fd3f4; border-bottom: 1.2rem solid #3f8a4a; display: flex; justify-content: center; align-items: flex-end; gap: 1rem; }
+.arrivee .champion { width: 4.6rem; animation: saut .7s steps(4) infinite alternate; }
+.arrivee .mat { width: 4.8rem; }
+.reussite h2 { font-size: 2.2rem; }
+.reussite .revelation { background: #fff; padding: .8rem; }
+.etoiles { list-style: none; display: flex; justify-content: center; gap: .7rem; margin-top: 1rem; }
+.etoiles li { width: 3.4rem; height: 3.4rem; padding: .5rem; border: 3px solid var(--encre); background: #fff; display: grid; place-items: center; opacity: .45; }
+.etoiles .faite { background: var(--jaune); opacity: 1; }
+.etoiles svg { width: 2.1rem; max-height: 2.1rem; }
+@keyframes saut { to { transform: translateY(-1rem); } }

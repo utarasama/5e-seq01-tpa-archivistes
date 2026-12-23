@@ -1,0 +1,15 @@
+// Les 4 missions : consigne (pop-up de départ), exemple animé et bilan (pop-up de fin).
+const MISSIONS = [
+  { nom: "Enquêter", picto: "loupe", but: "Trouvez l’année et le support de chaque console.",
+    etapes: [["main", "Cliquez sur une console pour ouvrir sa fiche."], ["oui", "Cliquez sur la bonne année, puis sur le bon support."], ["souris", "Fiche archivée ? Passez la souris à votre voisin."]],
+    trouve: "Vos 8 fiches sont complètes. Vous connaissez l’année et le support de chaque console." },
+  { nom: "Classer", picto: "frise", but: "Rangez les 8 consoles sur la frise, de la plus ancienne à la plus récente.",
+    etapes: [["loupe", "Lisez l’année sur la carte."], ["main", "Glissez la carte dans sa case."], ["souris", "Toutes les 4 cartes, passez la souris."]],
+    trouve: "De la Mega Drive à la Switch, 29 ans d’histoire sont rangés dans l’ordre." },
+  { nom: "Regrouper", picto: "lignees", but: "Formez deux lignées : à cartouche et à disque.",
+    etapes: [["main", "Glissez chaque console dans sa lignée."], ["loupe", "Observez les deux lignées."], ["oui", "Répondez aux 3 questions."]],
+    trouve: "La fonction est la même : stocker le jeu. C’est la façon de le stocker qui change." },
+  { nom: "Mystère", picto: "mystere", but: "Une console n’a plus ni nom ni date. Retrouvez sa place !",
+    etapes: [["fiche", "Lisez l’indice."], ["oui", "Répondez pour débloquer l’indice suivant."], ["loupe", "Besoin d’aide ? Cliquez sur une console de la frise pour relire sa fiche."]],
+    trouve: "" },
+];

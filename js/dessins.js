@@ -14,13 +14,21 @@ const DESSINS = {
   frise: ["............", ".kkk....kkk.", ".kyk....kbk.", ".kkk....kkk.", "..k......k..", "kkkkkkkkkkkk", ".....kk.....", "....kkkk....", "....krrk....", "....kkkk....", "............"],
   lignees: ["kkkkk.kkkkk.", "kyyyk.kbbbk.", "kyyyk.kbbbk.", "kkkkk.kkkkk.", "............", "kkkkk.kkkkk.", "kyyyk.kbbbk.", "kyyyk.kbbbk.", "kkkkk.kkkkk."],
   mystere: ["..kkkkkk..", ".kkrrrrkk.", ".krrkkrrk.", ".kkk.krrk.", "....krrkk.", "...krrkk..", "...krrk...", "...kkkk...", "...krrk...", "...kkkk..."],
+  coeur: [".kkk.kkk.", "krrrkrrrk", "krwrrrrrk", "krrrrrrrk", ".krrrrrk.", "..krrrk..", "...krk...", "....k...."],
+  coeurVide: [".ggg.ggg.", "gwwwgwwwg", "gwwwwwwwg", "gwwwwwwwg", ".gwwwwwg.", "..gwwwg..", "...gwg...", "....g...."],
   oui: [".......vv", "......vvv", "vv...vvv.", "vvv.vvv..", ".vvvvv...", "..vvv....", "...v....."],
   non: ["rr...rr", "rrr.rrr", ".rrrrr.", "..rrr..", ".rrrrr.", "rrr.rrr", "rr...rr"],
   arbre: ["...vv...", "..vvvv..", ".vvvvvv.", "vvvvvvvv", ".vvvvvv.", "...oo...", "...oo..."],
   nuage: ["....wwwww...", "..wwwwwwwww.", "wwwwwwwwwwww"],
 };
-const dessin = nom => {
-  const d = DESSINS[nom];
-  return `<svg class="pixels" viewBox="0 0 ${d[0].length} ${d.length}" aria-hidden="true">` + d.map((ligne, y) =>
-    [...ligne].map((c, x) => COULEURS[c] ? `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${COULEURS[c]}"/>` : "").join("")).join("") + "</svg>";
-};
+const dejaDessines = {};
+const dessin = nom => dejaDessines[nom] || (dejaDessines[nom] = tracer(nom));
+function tracer(nom) {
+  const lignes = DESSINS[nom], rects = [];
+  lignes.forEach((ligne, y) => {
+    // Les points voisins de même couleur forment un seul rectangle : moins d'éléments à afficher.
+    for (const bloc of ligne.matchAll(/(.)\1*/g)) if (COULEURS[bloc[1]])
+      rects.push(`<rect x="${bloc.index}" y="${y}" width="${bloc[0].length + .02}" height="1.02" fill="${COULEURS[bloc[1]]}"/>`);
+  });
+  return `<svg class="pixels" viewBox="0 0 ${lignes[0].length} ${lignes.length}" aria-hidden="true">${rects.join("")}</svg>`;
+}

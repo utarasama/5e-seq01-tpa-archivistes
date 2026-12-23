@@ -21,21 +21,6 @@ const CONSOLES = [
     jeu: "On enfonce le jeu dans la fente, sur le dessus.", annee: 1990, choix: [1990, 1992, 2000], support: "cartouche" },
 ];
 
-// Mission 2 : les périodes de la frise.
-const PERIODES = [[1980, 1989], [1990, 1999], [2000, 2009], [2010, 2019]];
-
-// Mission 3 : les questions posées quand les deux lignées sont formées.
-const QUESTIONS_LIGNEES = [
-  { id: "l-intrus", titre: "Quelle console récente utilise encore une cartouche ?", bonne: "switch",
-    choix: [["xbox360", "Xbox 360"], ["switch", "Switch"], ["gameboy", "Game Boy"]],
-    aide: "Regardez la lignée à cartouche : quelle console a la date la plus récente ?" },
-  { id: "l-fonction", titre: "Cartouche et disque ont la même fonction. Laquelle ?", bonne: "stocker",
-    choix: [["image", "Afficher l’image"], ["stocker", "Stocker le jeu"], ["commander", "Commander le héros"]],
-    aide: "Pensez à ce qu’on met dans la console avant de jouer." },
-  { id: "l-principe", titre: "Qu’est-ce qui change d’une lignée à l’autre ?", bonne: "principe",
-    choix: [["principe", "La façon de stocker le jeu"], ["but", "On ne joue plus"], ["fabricant", "Le pays de fabrication"]],
-    aide: "Une cartouche contient une puce mémoire. Un disque est lu par un laser." },
-];
 
 // Les consoles mystères : la première est la mission 4, les suivantes sont dans le bonus.
 // Chaque indice mène à une question. La place sur la frise se calcule avec l'année.
@@ -66,36 +51,6 @@ const MYSTERES = [
     marque: ["Son fabricant a aussi créé une console à disque sortie en 2000.", "Trouvez la console de 2000 sur la frise, puis relisez sa fiche.", "Sony", ["Nintendo", "Sega", "Sony"]] },
 ];
 
-// Bonus pour les plus rapides : d'abord ces vrai ou faux, puis les autres consoles mystères.
-const BONUS = [
-  { id: "b-1", titre: "La Game Boy est plus ancienne que la Super Nintendo.", bonne: "vrai", aide: "Comparez les deux dates sur la frise." },
-  { id: "b-2", titre: "Toutes les consoles sorties après 2000 utilisent un disque.", bonne: "faux", aide: "Regardez la console la plus récente." },
-  { id: "b-3", titre: "La Xbox 360 vient du Japon.", bonne: "faux", aide: "Cliquez sur la Xbox 360 pour relire sa fiche." },
-  { id: "b-4", titre: "Dans ces 9 consoles, 4 sont de Nintendo.", bonne: "vrai", aide: "Cliquez sur les consoles et comptez celles de Nintendo." },
-  { id: "b-5", titre: "La Dreamcast est arrivée en Europe la même année qu’au Japon.", bonne: "faux", aide: "Relisez la fiche de la Dreamcast." },
-  { id: "b-6", titre: "Plus de 25 ans séparent la Mega Drive et la Switch.", bonne: "vrai", aide: "Calculez : 2017 moins 1988." },
-];
-
-// Les 4 missions : consigne (pop-up de départ), exemple animé et bilan (pop-up de fin).
-const MISSIONS = [
-  { nom: "Enquêter", picto: "loupe", but: "Trouvez l’année et le support de chaque console.",
-    etapes: [["main", "Cliquez sur une console pour ouvrir sa fiche."], ["oui", "Cliquez sur la bonne année, puis sur le bon support."], ["souris", "Fiche archivée ? Passez la souris à votre voisin."]],
-    trouve: "Vos 8 fiches sont complètes. Vous connaissez l’année et le support de chaque console." },
-  { nom: "Classer", picto: "frise", but: "Rangez les 8 consoles sur la frise, de la plus ancienne à la plus récente.",
-    etapes: [["loupe", "Lisez l’année sur la carte."], ["main", "Glissez la carte dans sa case."], ["souris", "Toutes les 4 cartes, passez la souris."]],
-    trouve: "De la Mega Drive à la Switch, 29 ans d’histoire sont rangés dans l’ordre." },
-  { nom: "Regrouper", picto: "lignees", but: "Formez deux lignées : à cartouche et à disque.",
-    etapes: [["main", "Glissez chaque console dans sa lignée."], ["loupe", "Observez les deux lignées."], ["oui", "Répondez aux 3 questions."]],
-    trouve: "La fonction est la même : stocker le jeu. C’est la façon de le stocker qui change." },
-  { nom: "Mystère", picto: "mystere", but: "Une console n’a plus ni nom ni date. Retrouvez sa place !",
-    etapes: [["fiche", "Lisez l’indice."], ["oui", "Répondez pour débloquer l’indice suivant."], ["loupe", "Besoin d’aide ? Cliquez sur une console de la frise pour relire sa fiche."]],
-    trouve: "" },
-];
-
-// Les pop-ups d'explication du bonus.
-const TUTO_BONUS = [
-  { surtitre: "Bonus, défi 1 sur 2", but: "Vrai ou faux ?",
-    etapes: [["fiche", "Lisez la phrase."], ["loupe", "Vérifiez : cliquez sur une console pour relire sa fiche."], ["oui", "Choisissez « Vrai » ou « Faux »."]] },
-  { surtitre: "Bonus, défi 2 sur 2", but: "Trois autres consoles mystères !",
-    etapes: [["fiche", "Lisez l’indice."], ["oui", "Répondez pour débloquer l’indice suivant."], ["mystere", "Au bout de 4 indices, la console est dévoilée."]] },
-];
+const PAR_ID = Object.fromEntries([...CONSOLES, ...MYSTERES].map(c => [c.id, c]));
+const PAR_DATE = [...CONSOLES].sort((a, b) => a.annee - b.annee);
+const SUPPORTS = { cartouche: "Cartouche", disque: "Disque" };
