@@ -18,7 +18,7 @@
   .vignettes { grid-template-columns: 1fr 1fr; }
   .explication { grid-template-columns: 1fr; }
   .grille-finale { grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); }
-  .mini-frise { grid-template-columns: repeat(5, 1fr); }
+  .mini-frise { grid-template-columns: repeat(4, 1fr); }
   .quiz h3, .avec-fiche h3 { font-size: 1.4rem; }
   .illustration { min-height: 0; }
   .memos { grid-template-columns: 1fr 1fr; }

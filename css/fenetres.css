@@ -29,6 +29,7 @@ figcaption { background: var(--encre); color: #fff; padding: .15rem .8rem; font-
 .ligne { display: block; font-weight: 400; padding: .3rem .7rem; left: 6%; right: 6%; top: 1rem; text-align: center; }
 .ex i { z-index: 2; }
 .ex i > svg:last-child { width: 2.4rem; position: absolute; left: 2.6rem; top: 1.7rem; }
+.lien { font-size: 1.2rem; font-weight: 700; color: #1F5F9E; margin: .2rem 0 .4rem; }
 .ex1 .rep, .ex4 .rep { top: 6rem; left: 12%; }
 .ex1 .bonne, .ex4 .bonne { left: 56%; animation: ex-bonne var(--t) infinite; }
 .ex1 i, .ex4 i { left: 56%; top: 6rem; animation: ex-pointe var(--t) infinite; }

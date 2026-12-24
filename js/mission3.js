@@ -23,3 +23,29 @@ function mission3() {
   return `<section class="fiche plein">${consigne(tout ? "Observez les deux lignées, puis répondez." : "Cartouche ou disque ? Glissez chaque console dans sa lignée.", tout ? "loupe" : "main", { compteur: tout ? "" : `${placees(2).length}/8` })}
     ${haut}<div class="lignees">${boites}</div></section>`;
 }
+
+/* ---------- Répondre à une question : missions 1 et 3, consoles mystères du bonus ---------- */
+// Une bonne réponse reste verte un instant, puis la suite arrive toute seule.
+function gagner(q) {
+  attente = q.id;
+  message = { type: "juste", texte: "Bravo !" };
+  afficher();
+  plusTard(1100, () => {
+    attente = message = null;
+    partie.tour++;
+    if (ecran === "bonus") {
+      const m = MYSTERES.find(x => x.questions.includes(q));
+      if (nbTrouves(m.questions) === 4) { attente = q.id; popupMystereTrouve(m); return; }
+      afficher();
+      return;
+    }
+    if (avancement() === 1) popupReussite(); else afficher();
+  });
+}
+function repondre(id, texte) {
+  if (attente) return;
+  if (ecran === "jeu" && partie.mission === 0) { repondreFiche(id, texte); return; }
+  const q = [...QUESTIONS_LIGNEES, ...MYSTERES.flatMap(m => m.questions)].find(x => x.id === id);
+  if (juger(id, typeof q.bonne === "number" ? Number(texte) : texte, q.bonne, q.aide)) gagner(q);
+  else afficher();
+}

@@ -12,7 +12,7 @@ function menu() {
 }
 
 function lignesFinales() {
-  const toutes = [...PAR_DATE, ...MYSTERES.filter((m, i) => i === 0 || nbTrouves(m.questions) === 4)].sort((a, b) => a.annee - b.annee);
+  const toutes = [...PAR_DATE, ...MYSTERES.filter(m => nbTrouves(m.questions) === 4)].sort((a, b) => a.annee - b.annee);
   return `<div class="grille-finale" style="--n:${toutes.length}">` + Object.keys(SUPPORTS).map((s, l) => `<div class="etiquette" style="grid-row:${l + 1}">${dessin(s)}<span>Lignée à ${s}</span></div>` +
     toutes.map((c, i) => c.support === s ? `<div style="grid-row:${l + 1};grid-column:${i + 2}">${carteFixe(c)}</div>` : "").join("")).join("") + `</div>`;
 }

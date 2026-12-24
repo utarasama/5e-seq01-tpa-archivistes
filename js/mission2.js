@@ -18,8 +18,8 @@ function mission2() {
 
 function deposer(carte, depot) {
   choisie = null;
-  const mystere = ecran === "bonus" ? mystereEnCours() : partie.mission === 3 ? MYSTERES[0] : null;
-  if (mystere) { repondre(mystere.id + "-place", depot); return; }
+  if (ecran === "bonus") { repondre(mystereEnCours().id + "-place", depot); return; }
+  if (partie.mission === 3) { monter(carte); return; }
   if (partie.mission === 4) { deposerMot(carte, depot); return; }
   const c = PAR_ID[carte], m = partie.mission;
   let juste, aide;

@@ -13,6 +13,7 @@ const DESSINS = {
   fiche: ["kkkkkkkk..", "kwwwwwwkk.", "kwkkkwwwkk", "kwwwwwwwwk", "kwkkkkkkwk", "kwwwwwwwwk", "kwkkkkkkwk", "kwwwwwwwwk", "kwkkkkwwwk", "kkkkkkkkkk"],
   frise: ["............", ".kkk....kkk.", ".kyk....kbk.", ".kkk....kkk.", "..k......k..", "kkkkkkkkkkkk", ".....kk.....", "....kkkk....", "....krrk....", "....kkkk....", "............"],
   lignees: ["kkkkk.kkkkk.", "kyyyk.kbbbk.", "kyyyk.kbbbk.", "kkkkk.kkkkk.", "............", "kkkkk.kkkkk.", "kyyyk.kbbbk.", "kyyyk.kbbbk.", "kkkkk.kkkkk."],
+  restaurer: ["..gg......", ".gg....g..", ".gg...gg..", ".gggggggg.", "..ggggggg.", "....kkk...", "...kkk....", "..kkk.....", ".kkk......", ".kk......."],
   mystere: ["..kkkkkk..", ".kkrrrrkk.", ".krrkkrrk.", ".kkk.krrk.", "....krrkk.", "...krrkk..", "...krrk...", "...kkkk...", "...krrk...", "...kkkk..."],
   mot: ["...kkkkkkkkk", "..kyyyyyyyyk", ".kyyykkkkkyk", "kywyyyyyyyyk", ".kyyykkkyyyk", "..kyyyyyyyyk", "...kkkkkkkkk"],
   puce: ["..g..g..g..", "..g..g..g..", "kkkkkkkkkkk", "kwkkkkkkkkk", "kkkllllllkk", "kkkkkkkkkkk", "kkkllllkkkk", "kkkkkkkkkkk", "kkkkkkkkkkk", "..g..g..g..", "..g..g..g.."],

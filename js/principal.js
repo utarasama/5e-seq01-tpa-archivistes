@@ -23,9 +23,11 @@ document.addEventListener("click", e => {
   else if (d.choisir) choisirReponse(d.choisir);
   else if (d.ouvrirPreuve) ouvrirPreuve(d.ouvrirPreuve);
   else if (d.repondre) repondre(d.repondre, d.valeur);
+  else if (d.carte && ecran === "jeu" && partie.mission === 3) monter(d.carte);
   else if (d.carte) { choisie = choisie === d.carte ? null : d.carte; message = null; afficher(); }
   else if (d.fiche) { message = null; popupFiche(PAR_ID[d.fiche]); }
   else if (b.classList.contains("trou")) deposer(null, d.depot);
+  else if (d.depot === "manette") { if (atelier.etat === "montage") { message = { type: "erreur", texte: "Cliquez d’abord sur une pièce : elle se monte dans la manette." }; afficher(); } }
   else if (d.depot && !(partie.mission === 2 && placees(2).length === 8)) { message = { type: "erreur", texte: partie.mission === 4 ? "Cliquez d’abord sur un mot, puis sur sa carte." : "Cliquez d’abord sur une console, puis sur sa place." }; afficher(); }
 });
 document.addEventListener("keydown", e => {
