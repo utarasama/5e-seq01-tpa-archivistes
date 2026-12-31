@@ -14,7 +14,7 @@ Copiez **le dossier entier** sur les PC ou sur le réseau, puis double-cliquez s
 
 1. **Enquêter :** trouver l'année et le support de chaque console dans sa fiche.
 2. **Classer :** glisser les 8 consoles sur la frise.
-3. **Regrouper :** former les lignées à cartouche et à disque, puis répondre à 3 questions.
+3. **Regrouper :** former les lignées à cartouche et à disque, puis répondre à 6 questions sur les dates, la fonction et le principe.
 4. **Restaurer :** retrouver la pièce qui manque dans 3 manettes (contact, résistance ou capteur de mouvement), faire le geste à la souris et regarder la réaction du héros. À chaque partie, 3 scènes sont tirées au hasard parmi 9, une par pièce. Se tromper ne coûte rien.
 5. **Retenir :** placer les 4 mots-clés (famille, lignée, fonction technique, principe technique) sur leur définition.
 

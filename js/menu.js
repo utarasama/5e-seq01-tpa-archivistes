@@ -5,7 +5,7 @@ const decor = () => `<div class="decor" aria-hidden="true">${picto("nuage", "nua
 function menu() {
   const p = sauvegarde();
   const heure = p && new Date(p.date).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-  return `<div class="menu">${decor()}<div class="enseigne"><p class="niveau">Niveau bonus A</p><h1>Les archivistes<br>du jeu vidéo</h1></div>
+  return `<div class="menu">${decor()}<div class="enseigne"><p class="niveau">Mission spéciale A</p><h1>Les archivistes<br>du jeu vidéo</h1></div>
     <nav><button class="gros" id="jouer" data-jouer>Jouer</button>
       ${p ? `<button class="moyen" data-continuer>Continuer la mission ${p.mission + 1} <small>(partie de ${heure})</small></button>` : ""}
       <button class="moyen" data-aide-generale>Comment jouer ?</button></nav></div>`;
