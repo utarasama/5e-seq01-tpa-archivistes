@@ -37,7 +37,7 @@ header {
 .picto { flex: none; width: 4rem; padding: .7rem; background: var(--jaune); border-right: 4px solid var(--encre); display: grid; place-items: center; }
 .picto svg { width: 100%; }
 .titre { padding: .45rem 1rem .35rem; flex: 1; }
-.niveau { font: .72rem/1.4 "Press Start 2P", monospace; color: var(--rouge); text-transform: uppercase; }
+.niveau { font: .72rem/1.4 "Press Start 2P", monospace; color: var(--rouge); }
 .nom-tp { font-size: 1.45rem; line-height: 1.25; font-weight: 700; }
 .missions { list-style: none; display: flex; align-items: center; gap: .5rem; padding: 0 1rem; }
 .missions li { border: 3px solid var(--encre); padding: .25rem .65rem; font-weight: 700; font-size: .9rem; background: #fff; }
