@@ -1,9 +1,19 @@
-/* Mission 3, Regrouper : former les lignées, puis répondre à 3 questions. */
+/* Mission 3, Regrouper : former les lignées, puis répondre à 6 questions. */
 // Mission 3 : les questions posées quand les deux lignées sont formées.
+// Elles parlent toutes des 8 consoles du TP : d'autres consoles à cartouche existent (la Nintendo DS, par exemple).
 const QUESTIONS_LIGNEES = [
+  { id: "l-domine", titre: "Dans vos archives, quelle lignée domine de 1998 à 2005 ?", bonne: "disque",
+    choix: [["cartouche", "La cartouche"], ["disque", "Le disque"], ["egalite", "Aucune des deux"]],
+    aide: "Lisez les dates : comptez les consoles de 1998 à 2005 dans chaque lignée." },
+  { id: "l-toujours", titre: "Une console plus récente a-t-elle toujours un disque ?", bonne: "non",
+    choix: [["oui", "Oui, toujours"], ["non", "Non, pas toujours"], ["jamais", "Non, jamais"]],
+    aide: "Cherchez la console la plus récente de vos archives. Dans quelle lignée est-elle ?" },
   { id: "l-intrus", titre: "Quelle console récente utilise encore une cartouche ?", bonne: "switch",
     choix: [["xbox360", "Xbox 360"], ["switch", "Switch"], ["gameboy", "Game Boy"]],
     aide: "Regardez la lignée à cartouche : quelle console a la date la plus récente ?" },
+  { id: "l-ecart", titre: "La Mega Drive et la Switch ont 29 ans d’écart. Qu’est-ce que cela montre ?", bonne: "sert",
+    choix: [["disparu", "La cartouche a disparu"], ["sert", "La cartouche sert encore"], ["disque", "Le disque a tout remplacé"]],
+    aide: "La Mega Drive et la Switch sont dans la même lignée. Laquelle ?" },
   { id: "l-fonction", titre: "Cartouche et disque ont la même fonction. Laquelle ?", bonne: "stocker",
     choix: [["image", "Afficher l’image"], ["stocker", "Stocker le jeu"], ["commander", "Commander le héros"]],
     aide: "Pensez à ce qu’on met dans la console avant de jouer." },

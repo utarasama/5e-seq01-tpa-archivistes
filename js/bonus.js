@@ -1,8 +1,8 @@
-/* Le bonus : un vrai ou faux avec preuves et trois cœurs, puis quatre consoles mystères. */
+/* La mission spéciale (« bonus » dans le code) : un vrai ou faux avec preuves et trois cœurs, puis quatre consoles mystères. */
 const TUTO_BONUS = [
-  { surtitre: "Bonus, défi 1 sur 2", but: "Vrai ou faux ? Prouvez-le !",
+  { surtitre: "Mission spéciale, défi 1 sur 2", but: "Vrai ou faux ? Prouvez-le !",
     etapes: [["oui", "Lisez la phrase, puis choisissez « Vrai » ou « Faux »."], ["main", "Ouvrez la bonne fiche et cliquez sur la ligne qui le prouve."], ["coeur", "Une erreur coûte un cœur. Lire une fiche ne coûte rien."]] },
-  { surtitre: "Bonus, défi 2 sur 2", but: "Quatre consoles mystères !",
+  { surtitre: "Mission spéciale, défi 2 sur 2", but: "Quatre consoles mystères !",
     etapes: [["fiche", "Lisez l’indice."], ["oui", "Répondez pour débloquer l’indice suivant."], ["mystere", "Au bout de 4 indices, la console est dévoilée."]] },
 ];
 const VRAI_FAUX = [["vrai", "Vrai"], ["faux", "Faux"]];
@@ -160,5 +160,5 @@ function popupQuizReussi() {
 }
 function popupMystereTrouve(m) {
   const dernier = bonusReussi();
-  feter(`<h2>${dernier ? "Bonus réussi !" : "Console trouvée !"}</h2>${devoilee(m)}${valider(dernier ? "Voir la frise complète" : "Console suivante")}`, () => aller(dernier ? "fin" : "bonus"));
+  feter(`<h2>${dernier ? "Mission spéciale réussie !" : "Console trouvée !"}</h2>${devoilee(m)}${valider(dernier ? "Voir la frise complète" : "Console suivante")}`, () => aller(dernier ? "fin" : "bonus"));
 }

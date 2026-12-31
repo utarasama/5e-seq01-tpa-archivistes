@@ -7,7 +7,7 @@ const MISSIONS = [
     etapes: [["loupe", "Lisez l’année sur la carte."], ["main", "Glissez la carte dans sa case."], ["souris", "Toutes les 4 cartes, passez la souris."]],
     trouve: "De la Mega Drive à la Switch, 29 ans d’histoire sont rangés dans l’ordre." },
   { nom: "Regrouper", picto: "lignees", but: "Formez deux lignées : à cartouche et à disque.",
-    etapes: [["main", "Glissez chaque console dans sa lignée."], ["loupe", "Observez les deux lignées."], ["oui", "Répondez aux 3 questions."]],
+    etapes: [["main", "Glissez chaque console dans sa lignée."], ["loupe", "Observez les deux lignées."], ["oui", "Répondez aux 6 questions."]],
     trouve: "La fonction est la même : stocker le jeu. C’est la façon de le stocker qui change." },
   { nom: "Restaurer", picto: "restaurer", but: "Il manque une pièce dans chaque manette. Retrouvez-la !",
     lien: "Une console doit aussi détecter l’action du joueur.",

@@ -168,5 +168,6 @@ fieldset h3 { font-size: 1rem; line-height: 1.35; margin-bottom: .5rem; display:
 .groupe { display: flex; align-items: center; gap: .5rem; width: 100%; }
 .groupe svg { height: 2.4rem; flex: none; }
 .groupe .photo { flex: 1; }
-.sens-mot { display: grid; gap: .35rem; padding: .7rem .6rem; min-height: 6.8rem; align-content: start; }
+.sens-mot { display: grid; gap: .35rem; padding: .7rem .6rem; min-height: 9.4rem; align-content: start; }
 .definition { font-weight: 700; font-size: 1.1rem; }
+.lien-mot { font-weight: 700; color: #1f7a3d; }
