@@ -18,7 +18,7 @@ Copiez **le dossier entier** sur les PC ou sur le réseau, puis double-cliquez s
 4. **Restaurer :** retrouver la pièce qui manque dans 3 manettes (contact, résistance ou capteur de mouvement), faire le geste à la souris et regarder la réaction du héros. À chaque partie, 3 scènes sont tirées au hasard parmi 9, une par pièce. Se tromper ne coûte rien.
 5. **Retenir :** placer les 4 mots-clés (famille, lignée, fonction technique, principe technique) sur leur définition.
 
-L'écran « TP terminé » affiche la frise des deux lignées et les 4 mots-clés avec leur définition. Il propose un bonus en 2 défis :
+L'écran « TP terminé » affiche la frise des deux lignées et les 4 mots-clés avec leur définition. Il propose une **mission spéciale** en 2 défis :
 
 - **Vrai ou faux :** 6 phrases tirées dans un stock de 18. L'élève répond, puis prouve sa réponse en cliquant sur la bonne ligne d'une fiche (jusqu'à 4 lignes). Il a 3 cœurs, et une erreur en coûte un. Sans cœur, il rejoue avec 6 nouvelles phrases.
 - **Consoles mystères :** 4 consoles sans nom ni date à situer, grâce à 4 indices chacune.
@@ -40,7 +40,7 @@ Modifiez les fichiers, enregistrez, puis rechargez la page. Il n'y a rien à ins
 | Les manettes ouvertes et les 3 pièces | `js/manettes.js` |
 | Les 4 mots-clés et leurs définitions | `js/mission5.js` |
 | L'écran des consoles mystères | `js/mysteres.js` |
-| Le bonus, le nombre de cœurs | `js/bonus.js` |
+| La mission spéciale, le nombre de cœurs | `js/bonus.js` |
 | Le menu et l'écran de fin | `js/menu.js` |
 | Les pop-ups | `js/fenetres.js` |
 | Les dessins en pixels | `js/dessins.js` |
@@ -57,10 +57,10 @@ L'année retenue est celle de la **première sortie mondiale**, comme dans les d
 | Mega Drive | 29/10/1988, Japon | cartouche | [Wikipédia](https://en.wikipedia.org/wiki/Sega_Genesis) |
 | Game Boy | 21/04/1989, Japon | cartouche | [Wikipédia](https://en.wikipedia.org/wiki/Game_Boy) |
 | Super Nintendo | 21/11/1990, Japon | cartouche | [Wikipédia](https://en.wikipedia.org/wiki/16-bit_era) |
-| Saturn (bonus) | 22/11/1994, Japon | disque (CD-ROM) | [Wikipédia](https://en.wikipedia.org/wiki/Sega_Saturn) |
-| Nintendo DS (bonus) | 21/11/2004, Amérique du Nord | cartouche (« carte de jeu ») | [Wikipédia](https://en.wikipedia.org/wiki/Nintendo_DS) |
-| PlayStation 3 (bonus) | 11/11/2006, Japon | disque (Blu-ray) | [Wikipédia](https://en.wikipedia.org/wiki/PlayStation_3) |
-| PlayStation Vita (bonus) | 17/12/2011, Japon | cartouche (« carte de jeu ») | [Wikipédia](https://en.wikipedia.org/wiki/PlayStation_Vita) |
+| Saturn (mission spéciale) | 22/11/1994, Japon | disque (CD-ROM) | [Wikipédia](https://en.wikipedia.org/wiki/Sega_Saturn) |
+| Nintendo DS (mission spéciale) | 21/11/2004, Amérique du Nord | cartouche (« carte de jeu ») | [Wikipédia](https://en.wikipedia.org/wiki/Nintendo_DS) |
+| PlayStation 3 (mission spéciale) | 11/11/2006, Japon | disque (Blu-ray) | [Wikipédia](https://en.wikipedia.org/wiki/PlayStation_3) |
+| PlayStation Vita (mission spéciale) | 17/12/2011, Japon | cartouche (« carte de jeu ») | [Wikipédia](https://en.wikipedia.org/wiki/PlayStation_Vita) |
 | Dreamcast | 27/11/1998, Japon | disque (GD-ROM) | [Wikipédia](https://en.wikipedia.org/wiki/Sixth_generation_era) |
 | PlayStation 2 | 04/03/2000, Japon | disque (DVD, CD) | [Wikipédia](https://en.wikipedia.org/wiki/Sixth_generation_era) |
 | GameCube | 14/09/2001, Japon | disque | [Wikipédia](https://en.wikipedia.org/wiki/Sixth_generation_era) |

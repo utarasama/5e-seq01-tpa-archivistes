@@ -5,7 +5,7 @@ const decor = () => `<div class="decor" aria-hidden="true">${picto("nuage", "nua
 function menu() {
   const p = sauvegarde();
   const heure = p && new Date(p.date).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-  return `<div class="menu">${decor()}<div class="enseigne"><p class="niveau">Mission spéciale A</p><h1>Les archivistes<br>du jeu vidéo</h1></div>
+  return `<div class="menu">${decor()}<div class="enseigne"><p class="niveau">TP A</p><h1>Les archivistes<br>du jeu vidéo</h1></div>
     <nav><button class="gros" id="jouer" data-jouer>Jouer</button>
       ${p ? `<button class="moyen" data-continuer>Continuer la mission ${p.mission + 1} <small>(partie de ${heure})</small></button>` : ""}
       <button class="moyen" data-aide-generale>Comment jouer ?</button></nav></div>`;
@@ -20,9 +20,9 @@ function lignesFinales() {
 function fin() {
   const gagne = bonusReussi();
   return `<div class="fin">
-    <div class="annonce"><canvas id="pluie" class="paillettes" aria-hidden="true"></canvas>${picto("victoire", "champion")}<div><h1>TP terminé !</h1><p>${gagne ? "Et le bonus aussi !" : "Levez la main : le professeur vient voir votre écran."}</p></div>${picto("victoire", "champion")}</div>
+    <div class="annonce"><canvas id="pluie" class="paillettes" aria-hidden="true"></canvas>${picto("victoire", "champion")}<div><h1>TP terminé !</h1><p>${gagne ? "Et la mission spéciale aussi !" : "Levez la main : le professeur vient voir votre écran."}</p></div>${picto("victoire", "champion")}</div>
     <section class="resultat">${lignesFinales()}
       <div class="memos">${MOTS.map(m => carteMot(m, true)).join("")}</div>
-      <div class="suite">${gagne ? "" : `<button class="action jaune" data-bonus>Jouer le bonus</button>`}<button class="discret" data-menu>Retour au menu</button></div>
+      <div class="suite">${gagne ? "" : `<button class="action jaune" data-bonus>Lancer la mission spéciale</button>`}<button class="discret" data-menu>Retourner au menu</button></div>
     </section></div>`;
 }
