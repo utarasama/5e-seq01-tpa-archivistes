@@ -18,13 +18,21 @@ function dragon(e, x, sol, temps, etat) {
   if (etat === "dort") for (let i = 0; i < 2; i++) { const a = (temps * .5 + i * .5) % 1; e.lutin("dodo", x + 3 - a * 5 + i * 2, t - 5 - a * 13); }
 }
 
-// Le feu : un jet étroit qui part du fond de la gueule et s'élargit. age = secondes depuis le début, sur une seconde.
+// Le feu : de gros blocs qui partent du fond de la gueule et s'élargissent. age = secondes depuis le début, sur une seconde.
+// Chaque nombre est la demi-hauteur d'un bloc, de la gueule vers le héros. Deux dessins alternent pour que le feu vacille.
+const FEU = [
+  { r: [1, 2, 2, 3, 4, 6, 6, 4], t: [1, 1, 1, 2, 3, 4, 4], y: [0, 1, 1, 1, 2, 2] },
+  { r: [1, 2, 2, 3, 5, 6, 5, 3], t: [1, 1, 1, 2, 3, 4, 3], y: [0, 1, 1, 2, 2, 1] },
+];
 function feu(e, x, y, age) {
-  const debut = Math.max(0, age - .75) * 140, fin = Math.min(33, age * 110);
-  for (const [c, part] of [["r", 1], ["t", .68], ["y", .34]]) for (let d = debut; d < fin * (.7 + part * .3); d += 2) {
-    const bout = Math.min(1, (fin * (.7 + part * .3) - d) / 7), h = Math.max(.5, (1.2 + d * .17 + Math.sin(d * 1.7 + Math.floor(age * 16) * 2.3) * d * .05) * part * bout);
-    e.r(x - d - 2, y - h, 2, 2 * h, c);
-  }
+  const BLOC = 4, fin = Math.min(8, Math.floor(age * 28)), debut = Math.floor(Math.max(0, age - .75) * 35), dessin = FEU[clignote(age, .1) ? 0 : 1];
+  ["r", "t", "y"].forEach((c, retrait) => dessin[c].forEach((h, i) => {
+    if (i < debut || i >= Math.max(1, fin - retrait) || !h) return;
+    if (i === debut && debut) h = Math.max(1, h - 2); // la queue du feu, quand il quitte la gueule
+    e.r(x - BLOC * (i + 1), y - h, BLOC, 2 * h, c);
+  }));
+  // Deux braises s'échappent au bout.
+  if (fin === 8) for (const [c, haut, retard] of [["t", -7, 0], ["r", 3, .2]]) { const a = (age * 2.5 + retard) % .4 / .4; e.r(x - 34 - a * 8, y + haut - a * 3, 3, 3, c); }
 }
 
 SCENES.dragon = {
