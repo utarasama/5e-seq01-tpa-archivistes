@@ -1,6 +1,6 @@
 /* Le menu principal et l'écran de fin. */
 const decor = () => `<div class="decor" aria-hidden="true">${picto("nuage", "nuage n1")}${picto("nuage", "nuage n2")}${picto("nuage", "nuage n3")}
-  ${picto("arbre", "arbre a1")}${picto("arbre", "arbre a2")}${picto("drapeau", "mat")}${picto("heros", "coureur")}</div>`;
+  ${picto("arbre", "arbre a1")}${picto("arbre", "arbre a2")}${picto("drapeau", "mat")}<span class="coureur"><span class="jambes">${dessin("pas1")}${dessin("pas2")}</span>${picto("victoire", "arrive")}</span></div>`;
 
 function menu() {
   const p = sauvegarde();

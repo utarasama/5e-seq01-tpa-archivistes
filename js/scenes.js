@@ -8,13 +8,18 @@ const TEINTES = { ...COULEURS, n: "#14142a", t: "#ff8c1a", p: "#8e5bd0", m: "#a8
 
 const LUTINS = {
   debout: DESSINS.heros,
-  pas1: [...DESSINS.heros.slice(0, 8), "..bkkb..", "...kk...", "..oooo.."],
-  pas2: [...DESSINS.heros.slice(0, 7), ".sbbbbs.", "..bkkb..", ".k....k.", "oo....oo"],
+  pas1: DESSINS.pas1,
+  pas2: DESSINS.pas2,
   victoire: DESSINS.victoire,
   coucou1: ["...yyyy..s", "..yyyyyy.s", "..osssso.b", "..skssks.b", "..ssssssbb", "..bbbbbbb.", ".b.bbbb...", ".s.bbbb...", "...bkkb...", "...k..k...", "..oo..oo.."],
   coucou2: ["...yyyy...", "..yyyyyy..", "..osssso.s", "..skssks.s", "..ssssssbb", "..bbbbbbb.", ".b.bbbb...", ".s.bbbb...", "...bkkb...", "...k..k...", "..oo..oo.."],
+  // Un bras qui balaie l'air au-dessus de la tête (agiteG), puis sur le côté (agiteD). Entre les deux : coucou1.
+  agiteG: [".......sbb..", "....yyyy.b..", "...yyyyyyb..", "...osssso.b.", "...skssks.b.", "...ssssssbb.", "...bbbbbbb..", "..b.bbbb....", "..s.bbbb....", "....bkkb....", "....k..k....", "...oo..oo..."],
+  agiteD: ["....yyyy....", "...yyyyyy...", "...osssso..s", "...skssks.bb", "...ssssssbb.", "...bbbbbbb..", "..b.bbbb....", "..s.bbbb....", "....bkkb....", "....k..k....", "...oo..oo..."],
+  // Les deux mains contre le tronc.
+  pousse1: ["....yyyy....", "...yyyyyy...", "...osssso...", "...skssks...", "...ssssss...", "....bbbbbbs.", "....bbbbb...", "....bbbbbbs.", "....bkkb....", "....k..k....", "...oo..oo..."],
+  pousse2: ["...yyyy.....", "..yyyyyy....", "..osssso....", "..skssks....", "..ssssss....", "...bbbbbbbs.", "...bbbbb....", "....bbbbbbs.", "....bkkb....", "....k..k....", "...oo..oo..."],
   casque: ["..yyyy..", ".yyyyyy."],
-  tetenue: ["........", "..oooo..", ".oooooo."],
   chauve1: ["p.......p", "pp.ppp.pp", "ppprprppp", "..ppppp..", "...p.p..."],
   chauve2: ["...p.p...", "..ppppp..", ".pprprpp.", "ppppppppp", "pp.....pp"],
   note: ["..www", "..w.w", "..w..", "www..", "www.."],
@@ -24,7 +29,7 @@ const LUTINS = {
   cristal: ["..a..", ".aia.", "aaiaa", ".aaa."],
   drapeau: DESSINS.drapeau,
   assis: ["..yyyy..", ".yyyyyy.", ".osssso.", ".skssks.", ".ssssss.", ".bbbbbb.", "sbbbbbbs", "..kkkkoo"],
-  dort: [...DESSINS.heros.slice(0, 3), ".ssssss.", ...DESSINS.heros.slice(4)],
+  dort: ["..yyyy..", ".yyyyyy.", ".osssso.", ".ssssss.", ".ssssss.", ".bbbbbb.", "sbbbbbbs", "..kkkkoo"],
   glissade: [".......yyy", "......yyyy", "oobbbbsksk", ".kkbbbssss", "...ssbb..."],
   crepe: ["...yyyyyyy....", ".yysskssksbbo.", "yysssssssbbbko"],
   cle: ["yyy", "y.y", "yyy", ".y.", ".yy", ".y.", ".yy"],
@@ -36,9 +41,13 @@ const LUTINS = {
   porte1: [...DESSINS.victoire],
   porte2: [...DESSINS.victoire.slice(0, 9), "....kk....", "...oooo..."],
 };
-const sansCasque = l => [...LUTINS.tetenue.slice(0, 2), LUTINS[l][2], ...LUTINS[l].slice(3)];
+const sansCasque = l => LUTINS[l].map(r => r.replace("yyyyyy", ".oooo.").replace("yyyy", "...."));
 LUTINS.nu = sansCasque("debout");
-LUTINS.nuPas = sansCasque("pas2");
+LUTINS.nuPas = sansCasque("pas1");
+for (const l of ["coucou1", "agiteG", "agiteD"]) LUTINS[l + "Nu"] = sansCasque(l);
+// Où se trouve la main droite dans chaque dessin, à partir du bas gauche du héros. Un objet tenu se place toujours ici.
+const MAIN_BAISSEE = [8, -4], MAINS = { coucou1: [8, -11], victoire: [8, -11], agiteG: [5, -12], agiteD: [9, -9] };
+const main = pose => MAINS[pose] || MAIN_BAISSEE;
 // Couvert de suie : tout noir, sauf les yeux.
 const suie = l => LUTINS[l].map((r, i) => i === 3 ? r.replace(/s/g, "u").replace(/k/g, "w") : r.replace(/[ysobk]/g, x => x === "s" || x === "b" ? "u" : "h"));
 LUTINS.suie = suie("debout");
@@ -55,10 +64,10 @@ function ecranPixels(toile) {
     },
     // Le héros est placé par le bas : y = le sol. Les dessins de 10 de large (bras levés) débordent d'un point de chaque côté.
     heros(nom, x, sol) { const l = LUTINS[nom]; e.lutin(nom, x - (l[0].length - 8) / 2, sol - l.length); },
-    // Des carrés qui s'envolent : poussière, fumée, éclats.
-    eclats(x, y, age, couleurs, n = 8, force = 14, chute = 22) {
+    // Des carrés qui s'envolent : poussière, fumée, éclats. Ils s'arrêtent sur le sol, s'il est donné.
+    eclats(x, y, age, couleurs, n = 8, force = 14, chute = 22, sol = 99) {
       if (age < 0 || age > 1.4) return;
-      for (let i = 0; i < n; i++) { const a = i * 2.4, v = force * (.5 + (i * 7 % 5) / 6); e.r(x + Math.cos(a) * v * age, y - Math.abs(Math.sin(a)) * v * age * 1.4 + chute * age * age, age < .8 ? 2 : 1, age < .8 ? 2 : 1, couleurs[i % couleurs.length]); }
+      for (let i = 0; i < n; i++) { const a = i * 2.4, v = force * (.5 + (i * 7 % 5) / 6); e.r(x + Math.cos(a) * v * age, Math.min(sol - (age < .8 ? 2 : 1), y - Math.abs(Math.sin(a)) * v * age * 1.4 + chute * age * age), age < .8 ? 2 : 1, age < .8 ? 2 : 1, couleurs[i % couleurs.length]); }
     },
     // La fête, réservée à la bonne pièce : paillettes sur tout l'écran.
     fete(age) {
@@ -89,6 +98,7 @@ const SCENES = {};
 
 /* ---------- Décors et gestes communs à plusieurs scènes ---------- */
 const coucou = t => clignote(t, .18) ? "coucou1" : "coucou2";
+const agiter = t => ["agiteG", "coucou1", "agiteD", "coucou1"][Math.floor(t / .09) % 4]; // un seul bras, de gauche à droite
 const parACoups = t => t < 3.4 && t % .5 < .25; // contact secoué : 100 % un quart de seconde, 0 le suivant
 function grotte(e, sol = 41) {
   e.r(0, 0, 130, 50, "#2b2d4a");

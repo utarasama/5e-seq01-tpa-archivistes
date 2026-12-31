@@ -38,6 +38,7 @@
   dialog { padding: 1rem; }
   .arrivee { margin: -1rem -1rem 1rem; }
   .gros { font-size: 1.2rem; }
+  .doigt svg { transform: none; } /* l'étagère passe au-dessus */
   dl > div { grid-template-columns: 1fr; gap: 0; }
   .consigne { flex-wrap: wrap; }
 }

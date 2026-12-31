@@ -57,8 +57,15 @@ footer::after {
 .heros, .drapeau { position: absolute; bottom: 0; }
 .heros { width: 2.8rem; left: calc((100% - 6.6rem) * var(--avance, 0)); transition: left 1.1s steps(12); z-index: 1; }
 .drapeau { width: 3.2rem; right: 0; }
-.heros.marche svg { animation: pas .22s steps(2) 5; }
-@keyframes pas { 50% { transform: translateY(-.35rem); } }
+/* Le héros marche : deux dessins alternent, puis il s'arrête debout */
+.heros svg { position: absolute; bottom: 0; left: 0; }
+.heros svg + svg { opacity: 0; }
+.heros.marche svg:first-child { animation: cache 1.1s steps(1); }
+.heros.marche svg:nth-child(2) { animation: pied-a .22s steps(1) 5; }
+.heros.marche svg:nth-child(3) { animation: pied-b .22s steps(1) 5; }
+@keyframes cache { from, to { opacity: 0; } }
+@keyframes pied-a { from { opacity: 1; } 50%, to { opacity: 0; } }
+@keyframes pied-b { from { opacity: 0; } 50%, to { opacity: 1; } }
 .credits { background: var(--encre); color: #fff; font-size: 13px; padding: .15rem 1.2rem; }
 
 /* En-tête : missions finies, boutons */
