@@ -44,7 +44,7 @@ body[data-mission="4"] footer { display: none; }
 .bilan-pieces li { background: #fff; border: 3px solid var(--encre); padding: .6rem; line-height: 1.4; }
 .bilan-pieces img { display: block; height: 5.4rem; margin: 0 auto .4rem; }
 .bilan-pieces b, .bilan-pieces span { display: block; }
-.ex7 .boite { left: 28%; top: 5.4rem; width: 44%; height: 4.4rem; }
+.ex7 .boite { left: 28%; top: 5.4rem; width: 44%; height: 4.4rem; border-style: dashed; }
 .ex7 i { animation: ex-moteur var(--t) infinite; }
 .ex7 .rep { width: 6.4rem; }
 @keyframes ex-moteur { 0%, 15% { left: 4%; top: 3.4rem; } 55%, 100% { left: 38%; top: 6rem; } }

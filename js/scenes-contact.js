@@ -11,7 +11,7 @@ function decorPont(e, t) {
   e.r(23, 23, 2, 9, "o"); e.r(103, 23, 2, 9, "o"); e.lutin("drapeau", 119, 22);
   for (let i = 0; i < 20; i++) {
     const age = t - chuteDePlanche(i), x = PONT.debut + i * 4, y = PONT.sol + (age > 0 ? 70 * age * age : t === 0 && i < 4 && clignote(performance.now() / 1000 + i * .2, .4) ? 1 : 0);
-    if (y < 50) { e.r(x, y, 3, 3, i % 2 ? "m" : "c"); if (age <= 0) { e.r(x, 26, 4, 1, "o"); if (i % 4 === 0) e.r(x, 26, 1, 6, "o"); } }
+    if (y < 46) { e.r(x, y, 3, 3, i % 2 ? "m" : "c"); if (age <= 0) { e.r(x, 26, 4, 1, "o"); if (i % 4 === 0) e.r(x, 26, 1, 6, "o"); } }
     if (y >= 44) e.eclats(x, 45, age - .42, ["w", "a"], 3, 8);
   }
 }
@@ -23,7 +23,7 @@ function tomberDuPont(e, t, x, pose) {
   if (t < debut) { e.heros(pose(t), x(t), PONT.sol); return; }
   const ici = x(debut), chute = t - debut - .9, y = PONT.sol + (chute > 0 ? 75 * chute * chute : 0);
   if (chute <= 0) { e.heros(pose(t), ici, PONT.sol); e.exclame(ici + 3, 11); return; }
-  if (y < 58) { e.heros("victoire", ici, y); return; }
+  if (y < 58) { e.heros("victoire", ici, y); if (y > 45) e.r(ici - 2, 45, 12, 5, "b"); return; } // l'eau le recouvre
   const flotte = t - debut - .9;
   e.eclats(ici + 4, 45, flotte - .55, ["w", "a", "w"], 12, 20);
   if (flotte > 1) { e.lutin("casque", ici, 43 + (clignote(t, .5) ? 1 : 0)); }
@@ -63,13 +63,13 @@ SCENES.rocher = {
     capteur: "Le capteur sent la manette bouger, pas le manche. Le héros salue le rocher !" },
   dessiner(e, t, piece, signal) {
     const sol = 38, x0 = 40, tremble = !t && clignote(horloge(), .3) ? 1 : 0, roule = Math.max(0, t - .3) * 34;
-    campagne(e, sol); e.r(96, sol, 12, 50 - sol, "n"); e.lutin("drapeau", 121, sol - 10);
+    campagne(e, sol); e.r(93, sol, 18, 50 - sol, "n"); e.lutin("drapeau", 121, sol - 10);
     const xr = Math.min(102, 10 + roule), tombe = roule > 92 ? (roule - 92) / 34 : 0, yr = sol - 8 + tombe * tombe * 90;
     const marche = k => x0 + (piece === "capteur" ? 0 : VITESSE * signal * k);
     let choc = 99; if (piece !== "contact") for (let k = 0; k < 4; k += .02) if (18 + Math.max(0, k - .3) * 34 > marche(k) + 2) { choc = k; break; }
     if (!t) e.heros("debout", x0, sol);
     else if (piece === "contact") {
-      const x = Math.min(112, marche(t)), vol = (x - 88) / 24;
+      const x = Math.min(112, marche(t)), vol = (x - 84) / 28;
       if (x < 112) { e.heros(course(t), x, sol - (vol > 0 ? Math.sin(vol * Math.PI) * 9 : 0)); if (vol <= 0) for (let i = 0; i < 3; i++) e.r(x - 3 - i * 4, sol - 2 - (i + Math.floor(t * 20)) % 3, 2, 2, "w"); }
       else e.heros("victoire", 111, sol - saut(t));
     } else if (t < choc) e.heros(piece === "resistance" ? doucement(t) : coucou(t), marche(t), sol);
@@ -111,8 +111,8 @@ SCENES.porte = {
       else { e.heros("victoire", 111, sol - saut(t)); e.fete(t - 50 / VITESSE); }
     } else if (piece === "resistance") {
       const arrivee = 24 / (VITESSE * signal);
-      if (t < arrivee) e.heros(doucement(t), x, sol); else { e.heros("debout", 86 - Math.min(3, (t - arrivee) * 20), sol); e.r(86, sol - 7, 2, 2, "r"); e.etoiles(83, sol - 14, t); }
-    } else { e.heros(coucou(t), x0, sol); const g = clignote(t, .18); e.r(x0 + (g ? 8 : 8), sol - (g ? 14 : 11), 4, 3, "w"); if (t > 2) for (let i = 0; i < 3; i++) if (t > 2 + i * .3) e.r(x0 + 2 + i * 3, sol - 18, 2, 2, "w"); }
-    if (t > ferme) e.eclats(102, sol, t - ferme, ["w", "l"], 8, 12);
+      if (t < arrivee) e.heros(doucement(t), x, sol); else { const xn = Math.round(86 - Math.min(3, (t - arrivee) * 20)); e.heros("debout", xn, sol); e.r(xn + 3, sol - 7, 2, 2, "r"); e.etoiles(xn, sol - 14, t); }
+    } else { e.heros(coucou(t), x0, sol); const g = clignote(t, .18); e.r(x0 + 8, sol - (g ? 14 : 11), 4, 3, "w"); if (t > 2) for (let i = 0; i < 3; i++) if (t > 2 + i * .3) e.r(x0 + 2 + i * 3, sol - 18, 2, 2, "w"); }
+    if (t > ferme) e.eclats(102, sol, t - ferme, ["w", "l"], 8, 12, 22, sol);
   },
 };

@@ -25,6 +25,9 @@ const DESSINS = {
   arbre: ["...vv...", "..vvvv..", ".vvvvvv.", "vvvvvvvv", ".vvvvvv.", "...oo...", "...oo..."],
   nuage: ["....wwwww...", "..wwwwwwwww.", "wwwwwwwwwwww"],
 };
+// Le héros qui marche : seules les jambes et les mains changent.
+DESSINS.pas1 = [...DESSINS.heros.slice(0, 8), "..bkkb..", "...kk...", "..oooo.."];
+DESSINS.pas2 = [...DESSINS.heros.slice(0, 7), ".sbbbbs.", "..bkkb..", ".k....k.", "oo....oo"];
 const dejaDessines = {};
 const dessin = nom => dejaDessines[nom] || (dejaDessines[nom] = tracer(nom));
 function tracer(nom) {

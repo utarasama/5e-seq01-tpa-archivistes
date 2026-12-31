@@ -47,7 +47,7 @@ function raccourci() {
   popupMission();
   return true;
 }
-$("heros").innerHTML = dessin("heros");
+$("heros").innerHTML = dessin("heros") + dessin("pas1") + dessin("pas2");
 $("drapeau").innerHTML = dessin("drapeau");
 addEventListener("hashchange", raccourci);
 if (!raccourci()) afficher();

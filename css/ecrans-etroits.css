@@ -1,5 +1,6 @@
 /* Fenêtre étroite : la fiche passe sous les étagères */
 @media (max-width: 899px) {
+  .doigt svg { transform: none; } /* l'étagère passe au-dessus */
   html { font-size: 16px; }
   .duo { grid-template-columns: 1fr; }
   header { flex-wrap: wrap; }

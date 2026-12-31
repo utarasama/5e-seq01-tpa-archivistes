@@ -11,9 +11,28 @@ function dragon(e, x, sol, temps, etat) {
   const t = sol - 11 - leve;
   if (leve) e.r(x + 11, t + 5, 8, 8, "e");
   e.r(x + 4, t, 13, 11, "e"); e.r(x, t + 4, 6, 7, "e"); e.r(x + 13, t - 4, 2, 4, "i"); e.r(x + 9, t - 3, 2, 3, "i"); // tête, cornes
-  e.r(x + 1, t + 5, 1, 1, "n"); e.r(x + 1, t + 9, etat === "souffle" ? 9 : 8, etat === "souffle" ? 2 : 1, etat === "souffle" ? "r" : "d");
+  e.r(x + 1, t + 5, 1, 1, "n");
+  if (etat === "souffle") { e.r(x, t + 8, 10, 4, "#5a1424"); e.r(x + 3, t + 11, 13, 3, "e"); e.r(x + 1, t + 8, 1, 2, "i"); e.r(x + 5, t + 8, 1, 1, "i"); e.r(x + 4, t + 10, 1, 1, "i"); } // gueule ouverte
+  else e.r(x + 1, t + 9, 8, 1, "d");
   if (etat === "dort") e.r(x + 6, t + 4, 4, 1, "n"); else { e.r(x + 6, t + 2, 5, 4, "y"); e.r(x + 7, t + 3, 2, 2, "n"); }
   if (etat === "dort") for (let i = 0; i < 2; i++) { const a = (temps * .5 + i * .5) % 1; e.lutin("dodo", x + 3 - a * 5 + i * 2, t - 5 - a * 13); }
+}
+
+// Le feu : de gros blocs qui partent du fond de la gueule et s'élargissent. age = secondes depuis le début, sur une seconde.
+// Chaque nombre est la demi-hauteur d'un bloc, de la gueule vers le héros. Deux dessins alternent pour que le feu vacille.
+const FEU = [
+  { r: [1, 2, 2, 3, 4, 6, 6, 4], t: [1, 1, 1, 2, 3, 4, 4], y: [0, 1, 1, 1, 2, 2] },
+  { r: [1, 2, 2, 3, 5, 6, 5, 3], t: [1, 1, 1, 2, 3, 4, 3], y: [0, 1, 1, 2, 2, 1] },
+];
+function feu(e, x, y, age) {
+  const BLOC = 4, fin = Math.min(8, Math.floor(age * 28)), debut = Math.floor(Math.max(0, age - .75) * 35), dessin = FEU[clignote(age, .1) ? 0 : 1];
+  ["r", "t", "y"].forEach((c, retrait) => dessin[c].forEach((h, i) => {
+    if (i < debut || i >= Math.max(1, fin - retrait) || !h) return;
+    if (i === debut && debut) h = Math.max(1, h - 2); // la queue du feu, quand il quitte la gueule
+    e.r(x - BLOC * (i + 1), y - h, BLOC, 2 * h, c);
+  }));
+  // Deux braises s'échappent au bout.
+  if (fin === 8) for (const [c, haut, retard] of [["t", -7, 0], ["r", 3, .2]]) { const a = (age * 2.5 + retard) % .4 / .4; e.r(x - 34 - a * 8, y + haut - a * 3, 3, 3, c); }
 }
 
 SCENES.dragon = {
@@ -36,14 +55,14 @@ SCENES.dragon = {
       const x = Math.min(36, 14 + VITESSE * signal * t), etat = t < .6 ? "dort" : t < 1.5 ? "regarde" : t < 2.5 ? "souffle" : t < 3.4 ? "regarde" : "dort";
       dragon(e, nez, sol, temps, etat);
       if (t < .5) e.heros(course(t), x, sol);
-      else if (t < 1.8) { e.heros(t > 1.4 ? "victoire" : "debout", x, sol); e.eclats(x + 6, sol - 1, t - .5, ["#b9a6c9", "w"], 6, 12); if (t > .7) e.exclame(x + 3, 21); }
+      else if (t < 1.8) { e.heros(t > 1.4 ? "victoire" : "debout", x, sol); e.eclats(x + 6, sol - 1, t - .5, ["#b9a6c9", "w"], 6, 12, 22, sol); if (t > .7) e.exclame(x + 3, 21); }
       else { e.heros(clignote(t, .35) ? "suie" : "suieYeux", x, sol); for (let i = 0; i < 3; i++) { const a = (t * .8 + i / 3) % 1; e.r(x + 2 + i * 2, sol - 13 - a * 14, 2, 2, "g"); } }
-      if (etat === "souffle") for (let i = 0; i < 13; i++) { const f = (t * 3 + i * .37) % 1, l = 3 + f * 6; if (f < (t - 1.5) * 3) e.r(nez - 2 - f * 26, sol - 11 + Math.sin(i * 2 + t * 20) * (1 + f * 3) - l / 2, l, l, ["r", "t", "y"][i % 3]); }
+      if (etat === "souffle") feu(e, nez + 6, sol - 7, t - 1.5);
     } else {
       const etat = t < 1.1 ? "dort" : t < 3.6 ? "regarde" : "dort", vol = t - 2.5;
       dragon(e, nez, sol, temps, etat);
       e.heros(t > 2.5 ? "nu" : clignote(t, .2) ? "victoire" : clignote(t, .4) ? "coucou1" : "coucou2", 14, sol);
-      if (t > 1.9 && t < 3) for (let i = 0; i < 6; i++) { const f = (t - 1.9) * 1.3 - i * .06; if (f > 0 && f < 1) e.r(nez - 4 - f * 36, sol - 9 - i % 3 * 3 - f * 3, 4, 3, i % 2 ? "l" : "w"); }
+      if (t > 1.9 && t < 3) for (let i = 0; i < 6; i++) { const f = (t - 1.9) * 1.3 - i * .06; if (f > 0 && f < 1) e.r(nez - 4 - f * 36, sol - 9 - f * (i % 3 * 5 - 2), 2 + f * 2, 2 + f,  i % 2 ? "l" : "w"); }
       if (vol > 0) e.lutin("casque", Math.max(1, 14 - vol * 22), Math.min(sol - 2, sol - 11 - vol * 26 + vol * vol * 60));
     }
   },
@@ -75,16 +94,17 @@ SCENES.glace = {
       else {
         const age = t - casse;
         e.r(xc - 6, sol, 22, 4, "b"); e.r(xc - 8, sol - 1, 3, 2, "#e8f8ff"); e.r(xc + 15, sol - 1, 3, 2, "#e8f8ff");
-        if (age < .25) e.heros("victoire", xc, sol + age * 50); e.eclats(xc + 4, sol, age - .15, ["w", "a", "#e8f8ff"], 12, 20);
+        if (age < .35) { e.heros("victoire", xc, sol + age * 40); e.r(xc - 6, sol, 22, 12, "b"); } // il s'enfonce : l'eau le recouvre
+        e.eclats(xc + 4, sol, age - .15, ["w", "a", "#e8f8ff"], 12, 20);
         if (age > 1.2) { // le glaçon remonte
-          const y = sol + 4 - Math.min(9, (age - 1.2) * 30) + (clignote(t, .5) ? 1 : 0);
-          e.r(xc - 3, y - 9, 14, 14, "#d6f3ff"); e.heros("debout", xc, y + 4); e.r(xc - 3, y - 9, 14, 14, "rgb(127 212 255 / .55)"); e.r(xc - 2, y - 8, 2, 4, "w"); e.r(xc, y - 8, 2, 1, "w");
+          const y = sol + 9 - Math.min(9, (age - 1.2) * 30) + (clignote(t, .5) ? 1 : 0);
+          e.r(xc - 3, y - 9, 14, 14, "#d6f3ff"); e.heros("debout", xc, y + 4); e.r(xc - 3, y - 9, 14, 14, "rgb(127 212 255 / .55)"); e.r(xc - 2, y - 8, 2, 4, "w"); e.r(xc, y - 8, 2, 1, "w"); e.r(xc - 3, sol, 14, y + 5 - sol, "rgb(58 134 200 / .7)");
         }
       }
     } else {
       const chute = t - 1.3;
       if (chute < 0) e.heros(clignote(t, .15) ? "victoire" : "coucou1", x0 + Math.sin(t * 14) * 1.5, sol);
-      else { const g = x0 + 16 * (1 - Math.exp(-chute * 2)); e.heros("assis", g, sol - (chute < .2 ? 3 : 0)); e.etoiles(g, sol - 11, t); e.eclats(x0 + 4, sol, chute, ["w", "#e8f8ff"], 6, 9); }
+      else { const g = x0 + 16 * (1 - Math.exp(-chute * 2)); e.heros("assis", g, sol - (chute < .2 ? 3 : 0)); e.etoiles(g, sol - 11, t); e.eclats(x0 + 4, sol, chute, ["w", "#e8f8ff"], 6, 9, 22, sol); }
     }
   },
 };
@@ -111,25 +131,27 @@ SCENES.oeufs = {
       if (t < arrivee) { e.heros(clignote(t, .28) ? "porte1" : "porte2", x, sol); pile(x, sol - 11, 1); } else { e.heros("victoire", 100, sol - saut(t)); e.fete(t - arrivee); }
     } else if (piece === "contact") {
       panier(false);
-      const stop = .5, xa = x0 + VITESSE * signal * Math.min(t, stop);
-      e.heros(t < stop ? course(t) : t < 1.1 ? "victoire" : "debout", xa, sol);
-      // Le héros part d'un coup, la pile reste en arrière, puis tout lui retombe dessus.
-      for (let i = 0; i < N; i++) {
-        const age = t - i * .12, fin = .95, f = Math.min(1, age / fin), depart = sol - 15 - i * 4;
-        if (age < fin) e.lutin("oeuf", x0 + 2 + (f > .3 ? (xa - x0) * (f - .3) / .7 : 0), depart + (sol - 13 - depart) * f * f - Math.sin(f * Math.PI) * 8);
-        else e.eclats(xa + 4, sol - 11, age - fin, ["w", "y"], 5, 10);
+      const stop = .5, choc = .85, xa = x0 + VITESSE * signal * Math.min(t, stop);
+      e.heros(t < stop ? course(t) : t < choc + .3 ? "victoire" : "debout", xa, sol);
+      // Le héros part d'un coup : les trois œufs du haut tombent là où ils étaient, sans le suivre.
+      for (let i = 1; i < N; i++) {
+        const haut = sol - 15 - i * 4, sous = sol - 4, age = Math.max(0, t - .12), fin = Math.sqrt((sous - haut) / 85), cote = [0, 1, -9, 10][i];
+        if (age < fin) e.lutin("oeuf", x0 + 2 + cote * age / fin, haut + 85 * age * age);
+        else { e.lutin("flaque", x0 + cote, sol - 2); e.eclats(x0 + 4 + cote, sol - 2, age - fin, ["w", "y"], 5, 10, 22, sol); }
       }
-      if (t > 1) { e.lutin("omelette", xa - 1, sol - 13); const c = Math.min(6, (t - 1) * 3); e.r(xa, sol - 10, 1, c, "w"); e.r(xa + 7, sol - 10, 1, c * .7, "w"); e.r(xa + 3, sol - 10, 2, Math.min(2, c * .5), "y"); }
-      if (t > 1.6) { e.lutin("flaque", xa - 11, sol - 2); e.lutin("flaque", xa + 12, sol - 2); }
+      // Celui du bas reste sur sa tête, saute quand il freine, et se casse.
+      if (t < choc) { const f = Math.max(0, (t - stop) / (choc - stop)); e.lutin("oeuf", xa + 2, sol - 15 - Math.sin(f * Math.PI) * 7); }
+      else { e.lutin("omelette", xa - 1, sol - 13); e.eclats(xa + 4, sol - 11, t - choc, ["w", "y"], 5, 10, 22, sol); const c = Math.min(6, (t - choc) * 3); e.r(xa, sol - 10, 1, c, "w"); e.r(xa + 7, sol - 10, 1, c * .7, "w"); e.r(xa + 3, sol - 10, 2, Math.min(2, c * .5), "y"); }
     } else {
       panier(false);
       e.heros(t > 2.9 ? "debout" : clignote(t, .16) ? "coucou1" : "victoire", x0, sol);
       for (let i = 0; i < N; i++) {
         const fin = 1.5 + i * .4, cible = [x0 - 14, x0 + 14, x0 - 6, x0 + 1][i];
-        if (t < fin) { const f = (t * 1.1 + i / N) % 1; e.lutin("oeuf", x0 - 6 + f * 16, sol - 12 - Math.sin(f * Math.PI) * 18); }
-        else if (t < fin + .35) { const f = (t - fin) / .35; e.lutin("oeuf", x0 + 2 + (cible - x0) * f, sol - 24 + 20 * f * f); }
-        else if (i < 3) { e.lutin("flaque", cible, sol - 2); e.eclats(cible + 4, sol - 2, t - fin - .35, ["w", "y"], 6, 9); }
-        else { e.lutin("omelette", x0 - 1, sol - 13); e.eclats(x0 + 4, sol - 11, t - fin - .35, ["w", "y"], 6, 9); }
+        const tour = (Math.min(t, fin) * 1.1 + i / N) % 1, ox = x0 - 6 + tour * 16, oy = sol - 12 - Math.sin(tour * Math.PI) * 18; // sa place quand le héros jongle
+        if (t < fin) e.lutin("oeuf", ox, oy);
+        else if (t < fin + .35) { const f = (t - fin) / .35; e.lutin("oeuf", ox + (cible + 2 - ox) * f, oy + ((i < 3 ? sol - 4 : sol - 13) - oy) * f * f); }
+        else if (i < 3) { e.lutin("flaque", cible, sol - 2); e.eclats(cible + 4, sol - 2, t - fin - .35, ["w", "y"], 6, 9, 22, sol); }
+        else { e.lutin("omelette", x0 - 1, sol - 13); e.eclats(x0 + 4, sol - 11, t - fin - .35, ["w", "y"], 6, 9, 22, sol); }
       }
     }
   },

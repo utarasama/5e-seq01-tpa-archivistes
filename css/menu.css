@@ -19,7 +19,13 @@
 .arbre { width: 8rem; bottom: 4.4rem; } .a1 { left: 6%; } .a2 { right: 20%; width: 6rem; }
 .decor .mat { width: 6.5rem; bottom: 4.4rem; right: 5%; }
 .coureur { width: 5rem; bottom: 4.4rem; animation: course 14s steps(90) infinite; }
-.coureur svg { animation: pas .3s steps(2) infinite; }
+.coureur svg { position: absolute; bottom: 0; left: 0; }
+.jambes { animation: en-route 14s steps(1) infinite; }
+.jambes svg { animation: pied-a .36s steps(1) infinite; }
+.jambes svg + svg { opacity: 0; animation-name: pied-b; }
+.arrive { position: absolute; bottom: 0; left: -10%; width: 125%; opacity: 0; animation: au-drapeau 14s steps(1) infinite, saut .35s steps(4) infinite alternate; }
+@keyframes en-route { from { opacity: 1; } 85%, to { opacity: 0; } }
+@keyframes au-drapeau { from { opacity: 0; } 85%, to { opacity: 1; } }
 @keyframes course { from { left: -6rem; } 85%, to { left: calc(95% - 12rem); } }
 
 /* Ecran de fin : un bandeau vert à repérer de loin, le reste sur fond blanc */

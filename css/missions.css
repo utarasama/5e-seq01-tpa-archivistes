@@ -40,6 +40,7 @@ main > * { flex: 1; }
 .accueil h2 { font-size: 1.8rem; max-width: 15em; }
 .accueil p { font-size: 1.15rem; }
 .doigt { width: 5.5rem; animation: doigt 1.4s steps(6) infinite alternate; }
+.doigt svg { transform: rotate(-90deg); } /* il montre l'étagère, à gauche */
 @keyframes doigt { to { transform: translateX(-2.5rem); } }
 
 /* Fiche */
