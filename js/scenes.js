@@ -29,7 +29,8 @@ const LUTINS = {
   cristal: ["..a..", ".aia.", "aaiaa", ".aaa."],
   drapeau: DESSINS.drapeau,
   assis: ["..yyyy..", ".yyyyyy.", ".osssso.", ".skssks.", ".ssssss.", ".bbbbbb.", "sbbbbbbs", "..kkkkoo"],
-  dort: ["..yyyy..", ".yyyyyy.", ".osssso.", ".ssssss.", ".ssssss.", ".bbbbbb.", "sbbbbbbs", "..kkkkoo"],
+  // Yeux fermés : les paupières, au même endroit que les yeux ouverts.
+  dort: ["..yyyy..", ".yyyyyy.", ".osssso.", ".smssms.", ".ssssss.", ".bbbbbb.", "sbbbbbbs", "..kkkkoo"],
   glissade: [".......yyy", "......yyyy", "oobbbbsksk", ".kkbbbssss", "...ssbb..."],
   crepe: ["...yyyyyyy....", ".yysskssksbbo.", "yysssssssbbbko"],
   cle: ["yyy", "y.y", "yyy", ".y.", ".yy", ".y.", ".yy"],

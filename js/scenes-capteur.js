@@ -81,7 +81,7 @@ SCENES.arbre = {
       if (!fini && k > .16 && k < .32) { e.r(tronc - 3, sol - 12, 2, 2, "y"); e.r(tronc - 1, sol - 9, 2, 2, "w"); }
       if (t > 1) { feuilles(3); e.etoiles(tronc - 18 + avance * 10, sol - 14, t); }
     } else {
-      const dort = t > 2, b = Math.sin(t * 3.2), x = dort ? tronc - 9 : tronc - 13 + b * 4;
+      const dort = t > 2, b = Math.sin(t * 3.2), x = dort ? tronc - 8 : tronc - 13 + b * 4;
       if (dort) e.lutin("dort", x, sol - 8, true); else e.heros(b > .3 ? "pas1" : "debout", x, sol); // assis, le dos contre le tronc
       if (dort) for (let i = 0; i < 2; i++) { const a = (t * .5 + i * .5) % 1; e.lutin("dodo", x - 4 - a * 5, sol - 12 - a * 13); }
     }

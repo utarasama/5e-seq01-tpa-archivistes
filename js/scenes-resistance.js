@@ -123,16 +123,17 @@ SCENES.oeufs = {
       if (t < arrivee) { e.heros(clignote(t, .28) ? "porte1" : "porte2", x, sol); pile(x, sol - 11, 1); } else { e.heros("victoire", 100, sol - saut(t)); e.fete(t - arrivee); }
     } else if (piece === "contact") {
       panier(false);
-      const stop = .5, xa = x0 + VITESSE * signal * Math.min(t, stop);
-      e.heros(t < stop ? course(t) : t < 1.1 ? "victoire" : "debout", xa, sol);
-      // Le héros part d'un coup, la pile reste en arrière, puis lui retombe dessus. Deux œufs finissent par terre, de chaque côté.
-      for (let i = 0; i < N; i++) {
-        const age = t - i * .12, fin = .95, f = Math.min(1, age / fin), depart = sol - 15 - i * 4;
-        const cote = [0, -10, 13, 0][i], arrivee = cote ? sol - 4 : sol - 13;
-        if (age < fin) e.lutin("oeuf", x0 + 2 + (f > .3 ? (xa + cote - x0) * (f - .3) / .7 : 0), depart + (arrivee - depart) * f * f - Math.sin(f * Math.PI) * 8);
-        else { if (cote) e.lutin("flaque", xa + cote, sol - 2); e.eclats(xa + 4 + cote, arrivee + 2, age - fin, ["w", "y"], 5, 10, 22, sol); }
+      const stop = .5, choc = .85, xa = x0 + VITESSE * signal * Math.min(t, stop);
+      e.heros(t < stop ? course(t) : t < choc + .3 ? "victoire" : "debout", xa, sol);
+      // Le héros part d'un coup : les trois œufs du haut tombent là où ils étaient, sans le suivre.
+      for (let i = 1; i < N; i++) {
+        const haut = sol - 15 - i * 4, sous = sol - 4, age = Math.max(0, t - .12), fin = Math.sqrt((sous - haut) / 85), cote = [0, 1, -9, 10][i];
+        if (age < fin) e.lutin("oeuf", x0 + 2 + cote * age / fin, haut + 85 * age * age);
+        else { e.lutin("flaque", x0 + cote, sol - 2); e.eclats(x0 + 4 + cote, sol - 2, age - fin, ["w", "y"], 5, 10, 22, sol); }
       }
-      if (t > 1) { e.lutin("omelette", xa - 1, sol - 13); const c = Math.min(6, (t - 1) * 3); e.r(xa, sol - 10, 1, c, "w"); e.r(xa + 7, sol - 10, 1, c * .7, "w"); e.r(xa + 3, sol - 10, 2, Math.min(2, c * .5), "y"); }
+      // Celui du bas reste sur sa tête, saute quand il freine, et se casse.
+      if (t < choc) { const f = Math.max(0, (t - stop) / (choc - stop)); e.lutin("oeuf", xa + 2, sol - 15 - Math.sin(f * Math.PI) * 7); }
+      else { e.lutin("omelette", xa - 1, sol - 13); e.eclats(xa + 4, sol - 11, t - choc, ["w", "y"], 5, 10, 22, sol); const c = Math.min(6, (t - choc) * 3); e.r(xa, sol - 10, 1, c, "w"); e.r(xa + 7, sol - 10, 1, c * .7, "w"); e.r(xa + 3, sol - 10, 2, Math.min(2, c * .5), "y"); }
     } else {
       panier(false);
       e.heros(t > 2.9 ? "debout" : clignote(t, .16) ? "coucou1" : "victoire", x0, sol);
